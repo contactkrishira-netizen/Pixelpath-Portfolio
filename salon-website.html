@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Velvet Studio — Premium Salon & Beauty</title>
+<link href="https://fonts.googleapis.com/css2?family=Didact+Gothic&family=Bodoni+Moda:ital,wght@0,400;0,600;0,900;1,400;1,600;1,900&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blush:#f2e0d8;
+  --blush2:#e8cfc4;
+  --blush3:#ddb8a8;
+  --rose:#c4614a;
+  --rose2:#d4705e;
+  --mauve:#8b5e6e;
+  --mauve2:#a3748a;
+  --dark:#1a0f0a;
+  --dark2:#2d1a14;
+  --dark3:#3d2520;
+  --cream:#fdf8f5;
+  --cream2:#f7ede6;
+  --text:#4a2e24;
+  --text2:#8a6a60;
+  --white:#ffffff;
+  --border:rgba(196,97,74,0.15);
+  --gold:#b8964e;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--cream);color:var(--text);font-family:'Jost',sans-serif;overflow-x:hidden;cursor:none;}
+
+/* Cursor */
+.cur{width:8px;height:8px;background:var(--rose);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;}
+.cur-r{width:28px;height:28px;border:1px solid var(--rose);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transition:all 0.3s;opacity:0.4;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:24px 60px;display:flex;align-items:center;justify-content:space-between;transition:all 0.4s;}
+nav.scrolled{background:rgba(253,248,245,0.97);backdrop-filter:blur(20px);padding:16px 60px;border-bottom:1px solid var(--border);box-shadow:0 4px 24px rgba(196,97,74,0.06);}
+.nav-logo{font-family:'Bodoni Moda',serif;font-size:22px;font-weight:900;color:var(--dark);text-decoration:none;cursor:none;letter-spacing:2px;}
+.nav-logo em{font-style:italic;color:var(--rose);}
+.nav-links{display:flex;gap:40px;list-style:none;}
+.nav-links a{color:var(--text2);text-decoration:none;font-family:'Didact Gothic',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;transition:color 0.3s;cursor:none;}
+.nav-links a:hover{color:var(--rose);}
+.nav-book{background:var(--dark);color:white!important;padding:10px 24px;letter-spacing:2px!important;}
+.nav-book:hover{background:var(--rose)!important;}
+
+/* PAGES */
+.page{display:none;}
+.page.active{display:block;}
+#home{display:block;}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden;background:var(--cream);}
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding:140px 60px 80px;position:relative;z-index:2;}
+.hero-eyebrow{font-family:'Didact Gothic',sans-serif;font-size:10px;letter-spacing:6px;color:var(--rose);text-transform:uppercase;margin-bottom:28px;opacity:0;animation:fadeUp 0.8s 0.2s forwards;display:flex;align-items:center;gap:14px;}
+.hero-eyebrow::before{content:'';width:28px;height:1px;background:var(--rose);}
+.hero-title{font-family:'Bodoni Moda',serif;font-size:clamp(52px,5.5vw,84px);font-weight:900;line-height:1.0;color:var(--dark);margin-bottom:28px;opacity:0;animation:fadeUp 0.8s 0.4s forwards;letter-spacing:-1px;}
+.hero-title em{font-style:italic;color:var(--rose);display:block;}
+.hero-desc{font-size:16px;line-height:1.9;color:var(--text2);max-width:400px;margin-bottom:48px;opacity:0;animation:fadeUp 0.8s 0.6s forwards;font-weight:300;}
+.hero-btns{display:flex;gap:16px;opacity:0;animation:fadeUp 0.8s 0.8s forwards;}
+.btn-dark{background:var(--dark);color:white;padding:15px 36px;font-family:'Didact Gothic',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;border:none;cursor:none;transition:all 0.3s;text-decoration:none;display:inline-block;}
+.btn-dark:hover{background:var(--rose);transform:translateY(-2px);}
+.btn-ghost{background:transparent;color:var(--dark);padding:15px 36px;font-family:'Didact Gothic',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;border:1px solid rgba(26,15,10,0.2);cursor:none;transition:all 0.3s;text-decoration:none;display:inline-block;}
+.btn-ghost:hover{border-color:var(--rose);color:var(--rose);}
+.hero-awards{display:flex;gap:32px;margin-top:52px;padding-top:32px;border-top:1px solid var(--border);opacity:0;animation:fadeUp 0.8s 1s forwards;}
+.award-item{}
+.award-n{font-family:'Bodoni Moda',serif;font-size:30px;font-weight:900;color:var(--rose);line-height:1;}
+.award-l{font-family:'Didact Gothic',sans-serif;font-size:9px;letter-spacing:3px;color:var(--text2);text-transform:uppercase;margin-top:5px;}
+
+.hero-right{position:relative;background:var(--dark2);overflow:hidden;}
+.hero-right-pattern{position:absolute;inset:0;background-image:radial-gradient(circle at 30% 40%,rgba(196,97,74,0.15) 0%,transparent 50%),radial-gradient(circle at 70% 70%,rgba(139,94,110,0.12) 0%,transparent 50%);}
+.hero-right-content{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;}
+.hero-salon-art{text-align:center;position:relative;}
+.salon-circle{width:340px;height:340px;border-radius:50%;background:radial-gradient(circle at 40% 35%,var(--dark3),var(--dark),#0d0805);border:1px solid rgba(196,97,74,0.2);display:flex;align-items:center;justify-content:center;font-size:80px;animation:float 5s ease-in-out infinite;box-shadow:0 0 80px rgba(196,97,74,0.1);}
+.hero-right-overlay{position:absolute;inset:0;background:linear-gradient(to right,var(--cream) 0%,transparent 15%);z-index:1;}
+.hero-pill{position:absolute;background:white;padding:14px 20px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 32px rgba(0,0,0,0.1);}
+.hp1{bottom:80px;right:40px;z-index:2;}
+.hp2{top:100px;right:20px;z-index:2;}
+.hp-icon{font-size:20px;}
+.hp-title{font-family:'Bodoni Moda',serif;font-size:14px;font-weight:700;color:var(--dark);}
+.hp-sub{font-family:'Didact Gothic',sans-serif;font-size:9px;letter-spacing:2px;color:var(--text2);text-transform:uppercase;margin-top:2px;}
+
+/* MARQUEE */
+.marquee-wrap{background:var(--rose);padding:13px 0;overflow:hidden;}
+.marquee-track{display:flex;animation:marquee 22s linear infinite;width:max-content;}
+.mq-item{font-family:'Didact Gothic',sans-serif;font-size:10px;letter-spacing:5px;color:rgba(255,255,255,0.85);padding:0 40px;text-transform:uppercase;white-space:nowrap;}
+.mq-dot{color:rgba(255,255,255,0.4);margin-right:40px;}
+
+/* ABOUT */
+.about-section{padding:120px 60px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;background:var(--white);}
+.sec-tag{font-family:'Didact Gothic',sans-serif;font-size:10px;letter-spacing:5px;color:var(--rose);text-transform:uppercase;margin-bottom:18px;display:flex;align-items:center;gap:12px;}
+.sec-tag::before{content:'';width:22px;height:1px;background:var(--rose);}
+.sec-title{font-family:'Bodoni Moda',serif;font-size:clamp(36px,3.5vw,54px);font-weight:900;line-height:1.1;color:var(--dark);margin-bottom:22px;letter-spacing:-0.5px;}
+.sec-title em{font-style:italic;color:var(--rose);}
+.sec-text{font-size:16px;line-height:1.9;color:var(--text2);margin-bottom:16px;font-weight:300;}
+.about-visual{position:relative;height:520px;}
+.av-main{position:absolute;right:0;top:0;width:82%;height:380px;background:linear-gradient(135deg,var(--dark2),var(--dark3));display:flex;align-items:center;justify-content:center;font-size:100px;}
+.av-sub{position:absolute;bottom:0;left:0;width:200px;height:200px;background:var(--blush);display:flex;align-items:center;justify-content:center;font-size:60px;}
+.av-badge{position:absolute;top:20px;left:-20px;background:var(--rose);color:white;padding:20px 24px;text-align:center;}
+.av-badge-n{font-family:'Bodoni Moda',serif;font-size:32px;font-weight:900;line-height:1;}
+.av-badge-t{font-family:'Didact Gothic',sans-serif;font-size:8px;letter-spacing:2px;text-transform:uppercase;margin-top:5px;opacity:0.85;}
+.stats-row{display:flex;gap:40px;margin-top:40px;padding-top:40px;border-top:1px solid var(--border);}
+.stat-n{font-family:'Bodoni Moda',serif;font-size:40px;font-weight:900;color:var(--rose);line-height:1;}
+.stat-l{font-family:'Didact Gothic',sans-serif;font-size:9px;letter-spacing:2px;color:var(--text2);text-transform:uppercase;margin-top:6px;}
+
+/* SERVICES */
+.services-section{padding:120px 60px;background:var(--cream2);}
+.srv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:60px;}
+.srv-card{background:var(--cream);padding:44px 36px;border:1px solid var(--border);transition:all 0.4s;cursor:none;position:relative;overflow:hidden;}
+.srv-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(to right,var(--rose),var(--mauve));transform:scaleX(0);transition:transform 0.4s;}
+.srv-card:hover{background:white;transform:translateY(-4px);box-shadow:0 20px 50px rgba(196,97,74,0.1);}
+.srv-card:hover::before{transform:scaleX(1);}
+.srv-emoji{font-size:36px;margin-bottom:20px;display:block;}
+.srv-title{font-family:'Bodoni Moda',serif;font-size:22px;font-weight:700;color:var(--dark);margin-bottom:10px;}
+.srv-desc{font-size:14px;color:var(--text2);line-height:1.7;margin-bottom:24px;font-weight:300;}
+.srv-price{font-family:'Bodoni Moda',serif;font-size:22px;font-weight:700;color:var(--rose);}
+.srv-from{font-family:'Didact Gothic',sans-serif;font-size:9px;letter-spacing:2px;color:var(--text2);text-transform:uppercase;margin-bottom:4px;}
+
+/* TEAM */
+.team-section{padding:120px 60px;background:var(--dark);position:relative;overflow:hidden;}
+.team-section::before{content:'BEAUTY';position:absolute;font-family:'Bodoni Moda',serif;font-size:200px;font-weight:900;font-style:italic;color:rgba(255,255,255,0.02);top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;}
+.team-section .sec-tag{color:var(--blush3);}
+.team-section .sec-tag::before{background:var(--blush3);}
+.team-section .sec-title{color:var(--cream);}
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:60px;}
+.team-card{background:var(--dark2);border:1px solid rgba(196,97,74,0.15);overflow:hidden;transition:all 0.3s;cursor:none;}
+.team-card:hover{border-color:var(--rose);transform:translateY(-4px);}
+.team-img{height:240px;display:flex;align-items:center;justify-content:center;font-size:72px;position:relative;}
+.team-img.r{background:linear-gradient(135deg,rgba(196,97,74,0.12),rgba(196,97,74,0.03));}
+.team-img.m{background:linear-gradient(135deg,rgba(139,94,110,0.15),rgba(139,94,110,0.03));}
+.team-img.b{background:linear-gradient(135deg,rgba(184,150,78,0.12),rgba(184,150,78,0.03));}
+.team-spec{position:absolute;bottom:12px;left:12px;background:var(--rose);color:white;padding:4px 12px;font-family:'Didact Gothic',sans-serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;}
+.team-info{padding:24px 28px;}
+.team-name{font-family:'Bodoni Moda',serif;font-size:20px;font-weight:700;color:var(--cream);margin-bottom:4px;}
+.team-role{font-family:'Didact Gothic',sans-serif;font-size:9px;letter-spacing:3px;color:var(--rose);text-transform:uppercase;margin-bottom:10px;}
+.team-bio{font-size:13px;color:rgba(253,248,245,0.5);line-height:1.6;font-weight:300;}
+
+/* GALLERY */
+.gallery-section{padding:120px 60px;background:var(--blush);}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:60px;}
+.gallery-item{aspect-ratio:3/4;background:var(--dark2);display:flex;align-items:center;justify-content:center;font-size:48px;overflow:hidden;position:relative;cursor:none;transition:all 0.4s;}
+.gallery-item:hover{transform:scale(1.02);}
+.gallery-item:nth-child(1){grid-row:span 2;aspect-ratio:auto;}
+.gi-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(26,15,10,0.6),transparent);opacity:0;transition:opacity 0.3s;}
+.gallery-item:hover .gi-overlay{opacity:1;}
+.gi-label{position:absolute;bottom:16px;left:16px;font-family:'Bodoni Moda',serif;font-size:16px;font-style:italic;color:white;opacity:0;transition:opacity 0.3s;z-index:2;}
+.gallery-item:hover .gi-label{opacity:1;}
+
+/* TESTIMONIALS */
+.test-section{padding:120px 60px;background:var(--white);}
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:60px;}
+.test-card{background:var(--cream);padding:36px;border:1px solid var(--border);position:relative;}
+.test-quote{font-family:'Bodoni Moda',serif;font-size:72px;font-style:italic;color:var(--rose);opacity:0.15;position:absolute;top:16px;left:28px;line-height:1;}
+.test-stars{color:var(--rose);font-size:13px;margin-bottom:18px;}
+.test-text{font-style:italic;font-size:16px;line-height:1.8;color:var(--text);margin-bottom:24px;margin-top:24px;font-weight:300;}
+.test-author{display:flex;align-items:center;gap:12px;}
+.test-av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--rose),var(--mauve));display:flex;align-items:center;justify-content:center;font-family:'Bodoni Moda',serif;font-weight:700;color:white;font-size:16px;}
+.test-name{font-family:'Bodoni Moda',serif;font-size:16px;font-weight:700;color:var(--dark);}
+.test-role{font-family:'Didact Gothic',sans-serif;font-size:9px;letter-spacing:2px;color:var(--text2);text-transform:uppercase;margin-top:2px;}
+
+/* CTA */
+.cta-section{padding:120px 60px;background:var(--dark2);text-align:center;position:relative;overflow:hidden;}
+.cta-bg{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(196,97,74,0.12) 0%,transparent 65%);}
+.cta-title{font-family:'Bodoni Moda',serif;font-size:clamp(44px,5vw,76px);font-weight:900;color:var(--cream);line-height:1.05;margin-bottom:16px;}
+.cta-title em{font-style:italic;color:var(--rose);}
+.cta-text{font-size:17px;color:rgba(253,248,245,0.55);max-width:460px;margin:0 auto 48px;line-height:1.8;font-weight:300;}
+.btn-rose{background:var(--rose);color:white;padding:15px 40px;font-family:'Didact Gothic',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;border:none;cursor:none;transition:all 0.3s;text-decoration:none;display:inline-block;margin:0 8px;}
+.btn-rose:hover{background:var(--rose2);}
+.btn-ghost-light{background:transparent;color:rgba(253,248,245,0.7);padding:15px 40px;font-family:'Didact Gothic',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;border:1px solid rgba(253,248,245,0.2);cursor:none;transition:all 0.3s;text-decoration:none;display:inline-block;margin:0 8px;}
+.btn-ghost-light:hover{border-color:var(--rose);color:var(--rose);}
+
+/* FOOTER */
+footer{background:var(--dark);padding:80px 60px 40px;}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:60px;}
+.footer-logo{font-family:'Bodoni Moda',serif;font-size:22px;font-weight:900;color:var(--cream);text-decoration:none;display:block;margin-bottom:16px;cursor:none;letter-spacing:1px;}
+.footer-logo em{font-style:italic;color:var(--rose);}
+.footer-desc{font-size:14px;line-height:1.8;color:rgba(253,248,245,0.4);max-width:260px;font-weight:300;}
+.footer-head{font-family:'Didact Gothic',sans-serif;font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--blush3);margin-bottom:20px;}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.footer-links a{color:rgba(253,248,245,0.4);text-decoration:none;font-size:14px;transition:color 0.3s;cursor:none;font-weight:300;}
+.footer-links a:hover{color:var(--cream);}
+.footer-bottom{border-top:1px solid rgba(253,248,245,0.08);padding-top:28px;display:flex;justify-content:space-between;align-items:center;}
+.footer-copy{font-family:'Didact Gothic',sans-serif;font-size:10px;letter-spacing:2px;color:rgba(253,248,245,0.3);}
+
+/* PAGE HERO */
+.page-hero{padding:140px 60px 80px;background:var(--dark2);text-align:center;}
+.page-hero .sec-tag{justify-content:center;}
+.page-hero .sec-title{color:var(--cream);font-size:clamp(48px,5vw,76px);}
+
+/* SERVICES FULL */
+#services-page{background:var(--cream);}
+.services-full{padding:80px 60px 120px;}
+.srv-section-title{font-family:'Bodoni Moda',serif;font-size:30px;font-style:italic;color:var(--rose);border-bottom:1px solid var(--border);padding-bottom:16px;margin-bottom:32px;margin-top:60px;display:flex;align-items:center;gap:16px;}
+.srv-full-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-bottom:20px;}
+.srv-item{background:white;padding:22px 28px;display:flex;justify-content:space-between;align-items:center;border:1px solid var(--border);transition:all 0.3s;cursor:none;}
+.srv-item:hover{background:var(--blush);}
+.srv-item-name{font-family:'Bodoni Moda',serif;font-size:16px;font-weight:600;color:var(--dark);margin-bottom:3px;}
+.srv-item-desc{font-size:12px;color:var(--text2);font-weight:300;}
+.srv-item-price{font-family:'Bodoni Moda',serif;font-size:20px;font-weight:700;color:var(--rose);margin-left:20px;white-space:nowrap;}
+
+/* BOOKING PAGE */
+#booking{background:var(--cream);}
+.booking-container{padding:100px 60px 120px;display:grid;grid-template-columns:1fr 1fr;gap:80px;}
+.book-info .sec-title{margin-top:16px;}
+.book-detail{display:flex;gap:14px;padding:18px 22px;background:white;border:1px solid var(--border);margin-bottom:14px;}
+.bd-icon{font-size:20px;}
+.bd-label{font-family:'Didact Gothic',sans-serif;font-size:9px;letter-spacing:3px;color:var(--rose);text-transform:uppercase;margin-bottom:3px;}
+.bd-value{font-size:14px;color:var(--dark);}
+.book-form{background:white;border:1px solid var(--border);padding:48px;box-shadow:0 20px 60px rgba(196,97,74,0.08);}
+.form-title{font-family:'Bodoni Moda',serif;font-size:26px;font-weight:700;color:var(--dark);margin-bottom:32px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.form-group{margin-bottom:18px;}
+.form-label{font-family:'Didact Gothic',sans-serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--text2);display:block;margin-bottom:8px;}
+.form-input,.form-select,.form-textarea{width:100%;background:var(--cream);border:1px solid var(--border);color:var(--dark);padding:12px 16px;font-family:'Jost',sans-serif;font-size:15px;outline:none;transition:border-color 0.3s;cursor:none;font-weight:300;}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--rose);background:white;}
+.form-select option{background:white;}
+.form-textarea{resize:vertical;min-height:88px;}
+.form-btn{width:100%;background:var(--dark);color:white;border:none;padding:16px;font-family:'Didact Gothic',sans-serif;font-size:11px;letter-spacing:4px;text-transform:uppercase;cursor:none;transition:all 0.3s;margin-top:8px;}
+.form-btn:hover{background:var(--rose);}
+.form-success{display:none;text-align:center;padding:40px 20px;}
+.form-success.show{display:block;}
+.fs-icon{font-size:48px;display:block;margin-bottom:14px;}
+.fs-title{font-family:'Bodoni Moda',serif;font-size:26px;font-style:italic;color:var(--rose);margin-bottom:10px;}
+.fs-text{font-size:15px;color:var(--text2);line-height:1.7;font-weight:300;}
+
+/* CONTACT */
+#contact-page{background:var(--cream);}
+.contact-wrap{padding:100px 60px 120px;display:grid;grid-template-columns:1fr 1fr;gap:80px;}
+.contact-form-box{background:white;border:1px solid var(--border);padding:48px;box-shadow:0 20px 60px rgba(196,97,74,0.08);}
+
+/* ANIM */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.fade-in{opacity:0;transform:translateY(28px);transition:opacity 0.8s,transform 0.8s;}
+.fade-in.visible{opacity:1;transform:translateY(0);}
+
+@media(max-width:768px){
+  nav{padding:18px 20px;} nav.scrolled{padding:12px 20px;}
+  .nav-links{display:none;}
+  .hero,.about-section,.services-section,.team-section,.test-section,.footer-top,.booking-container,.contact-wrap{grid-template-columns:1fr;}
+  .hero-right{display:none;}
+  .hero-left,.about-section,.services-section,.gallery-section,.test-section,.cta-section,.services-full,.booking-container,.contact-wrap{padding-left:20px;padding-right:20px;}
+  .srv-grid,.team-grid,.test-grid,.gallery-grid,.srv-full-grid{grid-template-columns:1fr;}
+  .gallery-item:nth-child(1){grid-row:span 1;}
+  .form-row{grid-template-columns:1fr;}
+  .stats-row{flex-wrap:wrap;gap:28px;}
+}
+</style>
+</head>
+<body>
+
+<div class="cur" id="cur"></div>
+<div class="cur-r" id="curR"></div>
+
+<nav id="nav">
+  <a href="#" class="nav-logo" onclick="show('home')">Velvet <em>Studio</em></a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="show('home')">Home</a></li>
+    <li><a href="#" onclick="show('services-page')">Services</a></li>
+    <li><a href="#" onclick="show('contact-page')">Contact</a></li>
+    <li><a href="#" class="nav-book" onclick="show('booking')">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="page active">
+  <section class="hero">
+    <div class="hero-left">
+      <p class="hero-eyebrow">Est. 2015 · New Delhi</p>
+      <h1 class="hero-title">Beauty<br>is an<br><em>Art Form.</em></h1>
+      <p class="hero-desc">At Velvet Studio, we craft transformations — not just hairstyles. Every visit is a bespoke experience designed around you.</p>
+      <div class="hero-btns">
+        <a href="#" class="btn-dark" onclick="show('booking')">Book Appointment</a>
+        <a href="#" class="btn-ghost" onclick="show('services-page')">Our Services</a>
+      </div>
+      <div class="hero-awards">
+        <div class="award-item"><div class="award-n">8yr</div><div class="award-l">Experience</div></div>
+        <div class="award-item"><div class="award-n">5k+</div><div class="award-l">Happy Clients</div></div>
+        <div class="award-item"><div class="award-n">4.9★</div><div class="award-l">Rating</div></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-right-pattern"></div>
+      <div class="hero-right-overlay"></div>
+      <div class="hero-right-content">
+        <div class="salon-circle">💆‍♀️</div>
+      </div>
+      <div class="hero-pill hp1"><span class="hp-icon">✨</span><div><div class="hp-title">Premium Products</div><div class="hp-sub">Loreal · Wella · Kerastase</div></div></div>
+      <div class="hero-pill hp2"><span class="hp-icon">🏆</span><div><div class="hp-title">Best Salon Delhi</div><div class="hp-sub">Awarded 2024</div></div></div>
+    </div>
+  </section>
+
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="mq-item"><span class="mq-dot">✦</span> HAIRCUTS & STYLING</span>
+      <span class="mq-item"><span class="mq-dot">✦</span> HAIR COLOUR</span>
+      <span class="mq-item"><span class="mq-dot">✦</span> KERATIN TREATMENT</span>
+      <span class="mq-item"><span class="mq-dot">✦</span> BRIDAL MAKEUP</span>
+      <span class="mq-item"><span class="mq-dot">✦</span> SKIN CARE</span>
+      <span class="mq-item"><span class="mq-dot">✦</span> NAIL ART</span>
+      <span class="mq-item"><span class="mq-dot">✦</span> HAIRCUTS & STYLING</span>
+      <span class="mq-item"><span class="mq-dot">✦</span> HAIR COLOUR</span>
+      <span class="mq-item"><span class="mq-dot">✦</span> KERATIN TREATMENT</span>
+      <span class="mq-item"><span class="mq-dot">✦</span> BRIDAL MAKEUP</span>
+      <span class="mq-item"><span class="mq-dot">✦</span> SKIN CARE</span>
+      <span class="mq-item"><span class="mq-dot">✦</span> NAIL ART</span>
+    </div>
+  </div>
+
+  <section class="about-section">
+    <div class="fade-in">
+      <p class="sec-tag">Our Story</p>
+      <h2 class="sec-title">Where Beauty<br>Meets <em>Craft.</em></h2>
+      <p class="sec-text">Founded in 2015 by master stylist Kavya Singh, Velvet Studio was born from a belief that every woman deserves to feel extraordinary — not just on special occasions, but every single day.</p>
+      <p class="sec-text">We use only the finest international brands — Kerastase, Wella, and L'Oreal Professionnel — to deliver results that last and hair that thrives.</p>
+      <div class="stats-row">
+        <div><div class="stat-n">8+</div><div class="stat-l">Years</div></div>
+        <div><div class="stat-n">5k+</div><div class="stat-l">Clients</div></div>
+        <div><div class="stat-n">12+</div><div class="stat-l">Artists</div></div>
+      </div>
+    </div>
+    <div class="about-visual fade-in">
+      <div class="av-main">💇‍♀️</div>
+      <div class="av-sub">🌸</div>
+      <div class="av-badge"><div class="av-badge-n">#1</div><div class="av-badge-t">Luxury Salon<br>New Delhi</div></div>
+    </div>
+  </section>
+
+  <section class="services-section">
+    <div class="fade-in" style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:60px;">
+      <div><p class="sec-tag">What We Do</p><h2 class="sec-title">Our <em>Signature</em><br>Services.</h2></div>
+      <a href="#" class="btn-ghost" onclick="show('services-page')">All Services</a>
+    </div>
+    <div class="srv-grid fade-in">
+      <div class="srv-card"><span class="srv-emoji">✂️</span><div class="srv-title">Cut & Style</div><div class="srv-desc">Precision haircuts tailored to your face shape and lifestyle. From blunt bobs to layered waves.</div><div class="srv-from">Starting from</div><div class="srv-price">₹800</div></div>
+      <div class="srv-card"><span class="srv-emoji">🎨</span><div class="srv-title">Hair Colour</div><div class="srv-desc">Balayage, ombre, highlights, global colour — crafted with Wella & L'Oreal Professionnel.</div><div class="srv-from">Starting from</div><div class="srv-price">₹2,500</div></div>
+      <div class="srv-card"><span class="srv-emoji">💆‍♀️</span><div class="srv-title">Keratin Treatment</div><div class="srv-desc">Frizz-free, silky smooth hair for 3-6 months. Professional grade Brazilian Keratin.</div><div class="srv-from">Starting from</div><div class="srv-price">₹4,500</div></div>
+      <div class="srv-card"><span class="srv-emoji">👰</span><div class="srv-title">Bridal Makeup</div><div class="srv-desc">Complete bridal makeover packages. Trial sessions, day-of glam, and bridesmaid services.</div><div class="srv-from">Starting from</div><div class="srv-price">₹8,000</div></div>
+      <div class="srv-card"><span class="srv-emoji">🌿</span><div class="srv-title">Skin Care</div><div class="srv-desc">Facials, clean-ups, threading, waxing. Tailored to your skin type using premium products.</div><div class="srv-from">Starting from</div><div class="srv-price">₹600</div></div>
+      <div class="srv-card"><span class="srv-emoji">💅</span><div class="srv-title">Nail Art</div><div class="srv-desc">Gel extensions, nail art, manicure & pedicure. Nail technicians trained in the latest trends.</div><div class="srv-from">Starting from</div><div class="srv-price">₹500</div></div>
+    </div>
+  </section>
+
+  <section class="team-section">
+    <div class="fade-in" style="text-align:center;max-width:600px;margin:0 auto 60px;">
+      <p class="sec-tag" style="justify-content:center;">Our Artists</p>
+      <h2 class="sec-title">Meet the<br><em>Creators.</em></h2>
+    </div>
+    <div class="team-grid fade-in">
+      <div class="team-card">
+        <div class="team-img r">👩‍🎨<div class="team-spec">Hair Stylist</div></div>
+        <div class="team-info"><div class="team-name">Kavya Singh</div><div class="team-role">Founder & Master Stylist</div><div class="team-bio">8 years of experience. Trained in Paris and Mumbai. Specializes in balayage and precision cuts.</div></div>
+      </div>
+      <div class="team-card">
+        <div class="team-img m">💄<div class="team-spec">Makeup Artist</div></div>
+        <div class="team-info"><div class="team-name">Riya Malhotra</div><div class="team-role">Senior Makeup Artist</div><div class="team-bio">Certified from VLCC and MAC. 200+ bridal makeups. Known for her flawless airbrush technique.</div></div>
+      </div>
+      <div class="team-card">
+        <div class="team-img b">💅<div class="team-spec">Nail Artist</div></div>
+        <div class="team-info"><div class="team-name">Sunita Batra</div><div class="team-role">Lead Nail Technician</div><div class="team-bio">Trained nail artist with 5 years of experience. Specializes in 3D nail art and gel extensions.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery-section">
+    <div class="fade-in" style="text-align:center;margin-bottom:60px;">
+      <p class="sec-tag" style="justify-content:center;">Our Work</p>
+      <h2 class="sec-title">Our <em>Portfolio.</em></h2>
+    </div>
+    <div class="gallery-grid fade-in">
+      <div class="gallery-item" style="background:linear-gradient(135deg,#3d1a14,#2d0f0a);">💇‍♀️<div class="gi-overlay"></div><div class="gi-label">Balayage</div></div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#2a1428,#1a0a1a);">💄<div class="gi-overlay"></div><div class="gi-label">Bridal</div></div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#1a2a14,#0d1a0a);">💅<div class="gi-overlay"></div><div class="gi-label">Nail Art</div></div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#2a2014,#1a140a);">✂️<div class="gi-overlay"></div><div class="gi-label">Cut & Style</div></div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#14202a,#0a141a);">🌿<div class="gi-overlay"></div><div class="gi-label">Skin Care</div></div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#281428,#1a0a18);">🎨<div class="gi-overlay"></div><div class="gi-label">Hair Colour</div></div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#28201a,#1a140e);">👰<div class="gi-overlay"></div><div class="gi-label">Bridal Makeup</div></div>
+    </div>
+  </section>
+
+  <section class="test-section">
+    <div class="fade-in" style="text-align:center;">
+      <p class="sec-tag" style="justify-content:center;">Client Love</p>
+      <h2 class="sec-title">What Our Clients<br><em>Say.</em></h2>
+    </div>
+    <div class="test-grid fade-in">
+      <div class="test-card"><div class="test-quote">"</div><div class="test-stars">★★★★★</div><p class="test-text">Kavya did my wedding hair and I've never felt more beautiful. Everyone kept asking who my stylist was. Velvet Studio is magic.</p><div class="test-author"><div class="test-av">A</div><div><div class="test-name">Ananya Kapoor</div><div class="test-role">Bridal Client</div></div></div></div>
+      <div class="test-card"><div class="test-quote">"</div><div class="test-stars">★★★★★</div><p class="test-text">I've been coming here for 3 years. The keratin treatment lasts forever and my hair has never been healthier. Worth every rupee.</p><div class="test-author"><div class="test-av">P</div><div><div class="test-name">Prachi Sharma</div><div class="test-role">Regular Client</div></div></div></div>
+      <div class="test-card"><div class="test-quote">"</div><div class="test-stars">★★★★★</div><p class="test-text">Sunita's nail art is absolutely stunning. She turned my ideas into something even more beautiful. The entire experience is so relaxing.</p><div class="test-author"><div class="test-av">N</div><div><div class="test-name">Neha Joshi</div><div class="test-role">Nail Art Client</div></div></div></div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="cta-bg"></div>
+    <div style="position:relative;z-index:2;" class="fade-in">
+      <p class="sec-tag" style="justify-content:center;color:var(--blush3);">Treat Yourself</p>
+      <h2 class="cta-title">You Deserve to<br>Feel <em>Beautiful.</em></h2>
+      <p class="cta-text">Book your appointment today. Walk in as you are, leave feeling extraordinary.</p>
+      <a href="#" class="btn-rose" onclick="show('booking')">Book Appointment</a>
+      <a href="#" class="btn-ghost-light" onclick="show('services-page')">View Services</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-top">
+      <div><a href="#" class="footer-logo" onclick="show('home')">Velvet <em>Studio</em></a><p class="footer-desc">Delhi's premier luxury salon. Where beauty meets craftsmanship. Your transformation awaits.</p></div>
+      <div><div class="footer-head">Navigate</div><ul class="footer-links"><li><a href="#" onclick="show('home')">Home</a></li><li><a href="#" onclick="show('services-page')">Services</a></li><li><a href="#" onclick="show('booking')">Book Now</a></li><li><a href="#" onclick="show('contact-page')">Contact</a></li></ul></div>
+      <div><div class="footer-head">Hours</div><ul class="footer-links"><li><a href="#">Mon–Sat: 10am–8pm</a></li><li><a href="#">Sunday: 11am–6pm</a></li></ul></div>
+      <div><div class="footer-head">Contact</div><ul class="footer-links"><li><a href="#">+91 98765 43210</a></li><li><a href="#">hello@velvetstudio.in</a></li><li><a href="#">South Ex, New Delhi</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><div class="footer-copy">© 2026 VELVET STUDIO · ALL RIGHTS RESERVED · MADE BY PIXELPATH</div></div>
+  </footer>
+</div>
+
+<!-- SERVICES PAGE -->
+<div id="services-page" class="page">
+  <div class="page-hero">
+    <p class="sec-tag" style="justify-content:center;">What We Offer</p>
+    <h1 class="sec-title">Our <em style="color:var(--rose);">Services.</em></h1>
+  </div>
+  <div class="services-full">
+    <div class="srv-section-title">✂️ Hair Services</div>
+    <div class="srv-full-grid">
+      <div class="srv-item"><div><div class="srv-item-name">Women's Haircut</div><div class="srv-item-desc">Wash, cut & blowdry · Includes consultation</div></div><div class="srv-item-price">₹800</div></div>
+      <div class="srv-item"><div><div class="srv-item-name">Men's Haircut</div><div class="srv-item-desc">Cut & style · Classic or modern</div></div><div class="srv-item-price">₹400</div></div>
+      <div class="srv-item"><div><div class="srv-item-name">Hair Spa</div><div class="srv-item-desc">Deep conditioning treatment · 60 mins</div></div><div class="srv-item-price">₹1,200</div></div>
+      <div class="srv-item"><div><div class="srv-item-name">Blowdry & Styling</div><div class="srv-item-desc">Sleek, waves, or voluminous blowout</div></div><div class="srv-item-price">₹600</div></div>
+    </div>
+
+    <div class="srv-section-title">🎨 Colour Services</div>
+    <div class="srv-full-grid">
+      <div class="srv-item"><div><div class="srv-item-name">Global Colour</div><div class="srv-item-desc">Full head single colour · L'Oreal / Wella</div></div><div class="srv-item-price">From ₹2,500</div></div>
+      <div class="srv-item"><div><div class="srv-item-name">Highlights / Lowlights</div><div class="srv-item-desc">Foil highlights or lowlights</div></div><div class="srv-item-price">From ₹3,500</div></div>
+      <div class="srv-item"><div><div class="srv-item-name">Balayage</div><div class="srv-item-desc">Hand-painted natural-looking colour</div></div><div class="srv-item-price">From ₹5,000</div></div>
+      <div class="srv-item"><div><div class="srv-item-name">Ombre / Sombre</div><div class="srv-item-desc">Gradient colour technique</div></div><div class="srv-item-price">From ₹4,500</div></div>
+    </div>
+
+    <div class="srv-section-title">💆‍♀️ Treatments</div>
+    <div class="srv-full-grid">
+      <div class="srv-item"><div><div class="srv-item-name">Keratin Treatment</div><div class="srv-item-desc">Brazilian Keratin · 3-6 months lasting</div></div><div class="srv-item-price">From ₹4,500</div></div>
+      <div class="srv-item"><div><div class="srv-item-name">Smoothening</div><div class="srv-item-desc">Permanent frizz control · 6 months</div></div><div class="srv-item-price">From ₹6,000</div></div>
+      <div class="srv-item"><div><div class="srv-item-name">Deep Conditioning</div><div class="srv-item-desc">Intense moisture mask · 45 mins</div></div><div class="srv-item-price">₹1,500</div></div>
+      <div class="srv-item"><div><div class="srv-item-name">Scalp Treatment</div><div class="srv-item-desc">Anti-dandruff / hair fall treatment</div></div><div class="srv-item-price">₹1,800</div></div>
+    </div>
+
+    <div class="srv-section-title">💄 Makeup & Skin</div>
+    <div class="srv-full-grid">
+      <div class="srv-item"><div><div class="srv-item-name">Bridal Makeup</div><div class="srv-item-desc">Full bridal glam · Airbrush included</div></div><div class="srv-item-price">From ₹8,000</div></div>
+      <div class="srv-item"><div><div class="srv-item-name">Party Makeup</div><div class="srv-item-desc">For events, functions & occasions</div></div><div class="srv-item-price">From ₹2,000</div></div>
+      <div class="srv-item"><div><div class="srv-item-name">Facial / Cleanup</div><div class="srv-item-desc">Deep cleanse · Glow facial · 60 mins</div></div><div class="srv-item-price">From ₹600</div></div>
+      <div class="srv-item"><div><div class="srv-item-name">Threading & Waxing</div><div class="srv-item-desc">Full body or specific areas</div></div><div class="srv-item-price">From ₹100</div></div>
+    </div>
+
+    <div class="srv-section-title">💅 Nail Services</div>
+    <div class="srv-full-grid">
+      <div class="srv-item"><div><div class="srv-item-name">Manicure</div><div class="srv-item-desc">Classic or gel manicure · Polish of choice</div></div><div class="srv-item-price">From ₹500</div></div>
+      <div class="srv-item"><div><div class="srv-item-name">Pedicure</div><div class="srv-item-desc">Relaxing pedicure with scrub & massage</div></div><div class="srv-item-price">From ₹700</div></div>
+      <div class="srv-item"><div><div class="srv-item-name">Gel Extensions</div><div class="srv-item-desc">Full set acrylic or gel nail extensions</div></div><div class="srv-item-price">From ₹1,500</div></div>
+      <div class="srv-item"><div><div class="srv-item-name">Nail Art</div><div class="srv-item-desc">Custom nail art · Per nail or full set</div></div><div class="srv-item-price">From ₹200</div></div>
+    </div>
+    <div style="text-align:center;margin-top:40px;"><a href="#" class="btn-dark" onclick="show('booking')">Book an Appointment</a></div>
+  </div>
+  <footer><div class="footer-bottom" style="padding:28px 60px;border-top:1px solid rgba(253,248,245,0.08);background:var(--dark);"><div class="footer-copy">© 2026 VELVET STUDIO · MADE BY PIXELPATH</div></div></footer>
+</div>
+
+<!-- BOOKING PAGE -->
+<div id="booking" class="page">
+  <div class="booking-container">
+    <div class="book-info">
+      <p class="sec-tag">Reserve Your Spot</p>
+      <h2 class="sec-title" style="margin-top:16px;">Book Your<br><em>Experience.</em></h2>
+      <p class="sec-text" style="margin-top:20px;font-weight:300;">Walk-ins welcome, but appointments are recommended to ensure your preferred artist and time slot.</p>
+      <div style="margin-top:40px;">
+        <div class="book-detail"><span class="bd-icon">🕐</span><div><div class="bd-label">Hours</div><div class="bd-value">Mon–Sat: 10am–8pm · Sun: 11am–6pm</div></div></div>
+        <div class="book-detail"><span class="bd-icon">📍</span><div><div class="bd-label">Location</div><div class="bd-value">South Extension Part 2, New Delhi</div></div></div>
+        <div class="book-detail"><span class="bd-icon">📞</span><div><div class="bd-label">Phone</div><div class="bd-value">+91 98765 43210</div></div></div>
+      </div>
+    </div>
+    <div class="book-form">
+      <div id="bookFormContent">
+        <div class="form-title">Book Appointment</div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">First Name</label><input class="form-input" placeholder="Ananya" id="bfn"></div>
+          <div class="form-group"><label class="form-label">Last Name</label><input class="form-input" placeholder="Kapoor" id="bln"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Phone Number</label><input class="form-input" placeholder="+91 98765 43210" id="bph"></div>
+        <div class="form-group"><label class="form-label">Service</label>
+          <select class="form-select">
+            <option>Haircut & Styling</option><option>Hair Colour / Balayage</option>
+            <option>Keratin Treatment</option><option>Bridal Makeup</option>
+            <option>Facial / Skin Care</option><option>Nail Art / Manicure</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Date</label><input type="date" class="form-input"></div>
+          <div class="form-group"><label class="form-label">Time</label>
+            <select class="form-select">
+              <option>10:00 AM</option><option>11:00 AM</option><option>12:00 PM</option>
+              <option>1:00 PM</option><option selected>3:00 PM</option>
+              <option>4:00 PM</option><option>5:00 PM</option><option>6:00 PM</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group"><label class="form-label">Special Requests</label><textarea class="form-textarea" placeholder="Preferred artist, reference photos, special occasion..."></textarea></div>
+        <button class="form-btn" onclick="submitBook()">Confirm Appointment</button>
+      </div>
+      <div class="form-success" id="bookSuccess">
+        <span class="fs-icon">💐</span>
+        <div class="fs-title">Appointment Confirmed!</div>
+        <p class="fs-text">We'll send a confirmation to your phone. We can't wait to pamper you at Velvet Studio.</p>
+        <br><a href="#" class="btn-ghost" style="margin-top:20px;display:inline-block;" onclick="resetBook()">Book Another</a>
+      </div>
+    </div>
+  </div>
+  <footer><div class="footer-bottom" style="padding:28px 60px;border-top:1px solid rgba(253,248,245,0.08);background:var(--dark);"><div class="footer-copy">© 2026 VELVET STUDIO · MADE BY PIXELPATH</div></div></footer>
+</div>
+
+<!-- CONTACT PAGE -->
+<div id="contact-page" class="page">
+  <div class="contact-wrap">
+    <div>
+      <p class="sec-tag">Say Hello</p>
+      <h2 class="sec-title" style="margin-top:16px;">We'd Love to<br><em>Meet You.</em></h2>
+      <p class="sec-text" style="margin-top:20px;font-weight:300;">Have questions about our services, bridal packages, or want to collaborate? Reach out and we'll get back to you shortly.</p>
+      <div style="margin-top:32px;">
+        <div class="book-detail"><span class="bd-icon">📍</span><div><div class="bd-label">Address</div><div class="bd-value">South Extension Part 2, New Delhi - 110049</div></div></div>
+        <div class="book-detail"><span class="bd-icon">📞</span><div><div class="bd-label">Phone</div><div class="bd-value">+91 98765 43210</div></div></div>
+        <div class="book-detail"><span class="bd-icon">✉️</span><div><div class="bd-label">Email</div><div class="bd-value">hello@velvetstudio.in</div></div></div>
+        <div class="book-detail"><span class="bd-icon">📸</span><div><div class="bd-label">Instagram</div><div class="bd-value">@velvetstudio.in</div></div></div>
+      </div>
+    </div>
+    <div class="contact-form-box">
+      <div class="form-title">Send a Message</div>
+      <div class="form-group"><label class="form-label">Your Name</label><input class="form-input" placeholder="Ananya Kapoor"></div>
+      <div class="form-group"><label class="form-label">Phone / Email</label><input class="form-input" placeholder="+91 98765 43210"></div>
+      <div class="form-group"><label class="form-label">Enquiry Type</label>
+        <select class="form-select">
+          <option>General Enquiry</option><option>Bridal Package</option>
+          <option>Group Booking</option><option>Collaboration</option><option>Feedback</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label">Message</label><textarea class="form-textarea" style="min-height:140px;" placeholder="How can we help you?"></textarea></div>
+      <button class="form-btn" onclick="submitContact(this)">Send Message</button>
+    </div>
+  </div>
+  <footer><div class="footer-bottom" style="padding:28px 60px;border-top:1px solid rgba(253,248,245,0.08);background:var(--dark);"><div class="footer-copy">© 2026 VELVET STUDIO · MADE BY PIXELPATH</div></div></footer>
+</div>
+
+<script>
+const cur=document.getElementById('cur'),cr=document.getElementById('curR');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx-4+'px';cur.style.top=my-4+'px';});
+(function a(){rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;cr.style.left=rx-14+'px';cr.style.top=ry-14+'px';requestAnimationFrame(a);})();
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>50));
+function show(id){document.querySelectorAll('.page').forEach(p=>{p.classList.remove('active');p.style.display='none';});const pg=document.getElementById(id);pg.style.display='block';pg.classList.add('active');window.scrollTo(0,0);observeFade();}
+function observeFade(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:0.1});document.querySelectorAll('.fade-in').forEach(el=>io.observe(el));}
+observeFade();
+function submitBook(){const fn=document.getElementById('bfn').value,ph=document.getElementById('bph').value;if(!fn||!ph){alert('Please enter your name and phone.');return;}document.getElementById('bookFormContent').style.display='none';document.getElementById('bookSuccess').classList.add('show');}
+function resetBook(){document.getElementById('bookFormContent').style.display='block';document.getElementById('bookSuccess').classList.remove('show');}
+function submitContact(btn){btn.textContent='Sent ✓';btn.style.background='var(--rose)';setTimeout(()=>{btn.textContent='Send Message';btn.style.background='';},3000);}
+</script>
+</body>
+</html>

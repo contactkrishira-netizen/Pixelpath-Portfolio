@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apex Academy — Where Toppers Are Made</title>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Syne:wght@400;500;600;700;800&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0d0d0d;
+  --ink2:#1a1a2e;
+  --violet:#4f35d2;
+  --violet2:#6b52e8;
+  --amber:#f5a623;
+  --amber2:#ffc44d;
+  --paper:#fafaf7;
+  --paper2:#f2f2ec;
+  --paper3:#e8e8de;
+  --text:#2d2d3a;
+  --text2:#6b6b82;
+  --white:#ffffff;
+  --border:rgba(79,53,210,0.12);
+  --green:#16a34a;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--paper);color:var(--text);font-family:'Crimson Pro',serif;overflow-x:hidden;cursor:none;}
+
+/* Cursor */
+.cur{width:10px;height:10px;background:var(--violet);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;}
+.cur-r{width:28px;height:28px;border:1.5px solid var(--violet);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transition:all 0.3s;opacity:0.4;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:22px 60px;display:flex;align-items:center;justify-content:space-between;transition:all 0.4s;}
+nav.scrolled{background:rgba(250,250,247,0.97);backdrop-filter:blur(20px);padding:14px 60px;border-bottom:1px solid var(--border);box-shadow:0 4px 24px rgba(79,53,210,0.06);}
+.nav-logo{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--ink);text-decoration:none;cursor:none;letter-spacing:-0.5px;}
+.nav-logo span{color:var(--violet);}
+.nav-links{display:flex;gap:36px;list-style:none;}
+.nav-links a{color:var(--text2);text-decoration:none;font-family:'Syne',sans-serif;font-size:12px;font-weight:600;letter-spacing:0.5px;transition:color 0.3s;cursor:none;}
+.nav-links a:hover{color:var(--violet);}
+.nav-enroll{background:var(--violet);color:white!important;padding:10px 22px;border-radius:6px;}
+.nav-enroll:hover{background:var(--violet2)!important;}
+
+/* PAGES */
+.page{display:none;}
+.page.active{display:block;}
+#home{display:block;}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;background:var(--paper);position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:0;right:0;width:50%;height:100%;background:var(--ink2);clip-path:polygon(15% 0,100% 0,100% 100%,0% 100%);}
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding:140px 60px 80px;position:relative;z-index:2;}
+.hero-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(79,53,210,0.08);border:1px solid rgba(79,53,210,0.2);padding:6px 16px;border-radius:100px;margin-bottom:28px;width:fit-content;opacity:0;animation:fadeUp 0.8s 0.2s forwards;}
+.hero-pill-icon{font-size:14px;}
+.hero-pill-text{font-family:'Syne',sans-serif;font-size:11px;font-weight:600;letter-spacing:2px;color:var(--violet);text-transform:uppercase;}
+.hero-title{font-family:'Syne',sans-serif;font-size:clamp(44px,5vw,72px);font-weight:800;line-height:1.05;color:var(--ink);letter-spacing:-1px;margin-bottom:24px;opacity:0;animation:fadeUp 0.8s 0.4s forwards;}
+.hero-title em{font-style:italic;font-family:'Crimson Pro',serif;color:var(--violet);font-weight:400;font-size:1.15em;}
+.hero-desc{font-size:18px;line-height:1.85;color:var(--text2);max-width:420px;margin-bottom:44px;opacity:0;animation:fadeUp 0.8s 0.6s forwards;}
+.hero-btns{display:flex;gap:14px;opacity:0;animation:fadeUp 0.8s 0.8s forwards;}
+.btn-p{background:var(--violet);color:white;padding:14px 32px;font-family:'Syne',sans-serif;font-size:12px;font-weight:600;letter-spacing:1px;border:none;cursor:none;transition:all 0.3s;text-decoration:none;display:inline-block;border-radius:6px;}
+.btn-p:hover{background:var(--violet2);transform:translateY(-2px);box-shadow:0 12px 30px rgba(79,53,210,0.3);}
+.btn-o{background:transparent;color:var(--ink);padding:14px 32px;font-family:'Syne',sans-serif;font-size:12px;font-weight:600;letter-spacing:1px;border:1.5px solid var(--border);cursor:none;transition:all 0.3s;text-decoration:none;display:inline-block;border-radius:6px;}
+.btn-o:hover{border-color:var(--violet);color:var(--violet);}
+.hero-result-strip{display:flex;gap:32px;margin-top:44px;padding-top:32px;border-top:1px solid var(--border);opacity:0;animation:fadeUp 0.8s 1s forwards;}
+.hrs-item{text-align:center;}
+.hrs-num{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--violet);line-height:1;}
+.hrs-lbl{font-family:'Syne',sans-serif;font-size:10px;font-weight:600;letter-spacing:2px;color:var(--text2);text-transform:uppercase;margin-top:4px;}
+
+.hero-right{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;padding:120px 40px;}
+.hero-visual{width:100%;max-width:340px;}
+.result-card{background:white;border-radius:16px;padding:28px;margin-bottom:16px;box-shadow:0 8px 40px rgba(0,0,0,0.08);position:relative;animation:float 5s ease-in-out infinite;}
+.result-card:nth-child(2){animation-delay:0.5s;}
+.rc-top{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+.rc-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--amber));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;color:white;font-size:16px;}
+.rc-name{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--ink);}
+.rc-rank{font-family:'Syne',sans-serif;font-size:11px;color:var(--violet);font-weight:600;}
+.rc-score{display:flex;align-items:center;justify-content:space-between;}
+.rc-score-label{font-size:13px;color:var(--text2);}
+.rc-score-val{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--green);}
+.rc-badge{position:absolute;top:-10px;right:16px;background:var(--amber);color:var(--ink);padding:4px 12px;border-radius:100px;font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:1px;}
+
+/* COURSES */
+.courses-section{padding:100px 60px;background:var(--white);}
+.sec-tag{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:5px;color:var(--violet);text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:12px;}
+.sec-tag::before{content:'';width:24px;height:2px;background:var(--violet);}
+.sec-title{font-family:'Syne',sans-serif;font-size:clamp(32px,3.5vw,52px);font-weight:800;line-height:1.1;color:var(--ink);letter-spacing:-0.5px;margin-bottom:16px;}
+.sec-title em{font-family:'Crimson Pro',serif;font-style:italic;color:var(--violet);font-weight:400;font-size:1.1em;}
+.sec-text{font-size:17px;line-height:1.85;color:var(--text2);}
+.courses-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:60px;}
+.course-card{background:var(--paper);border-radius:16px;overflow:hidden;border:1px solid var(--border);transition:all 0.4s;cursor:none;}
+.course-card:hover{box-shadow:0 24px 60px rgba(79,53,210,0.1);transform:translateY(-6px);}
+.cc-header{padding:28px 28px 0;display:flex;align-items:flex-start;justify-content:space-between;}
+.cc-icon{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;}
+.cc-icon.v{background:rgba(79,53,210,0.1);}
+.cc-icon.a{background:rgba(245,166,35,0.15);}
+.cc-icon.g{background:rgba(22,163,74,0.1);}
+.cc-badge{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:1px;padding:4px 10px;border-radius:100px;text-transform:uppercase;}
+.cc-badge.new{background:rgba(79,53,210,0.1);color:var(--violet);}
+.cc-badge.hot{background:rgba(245,166,35,0.2);color:#c07c00;}
+.cc-badge.top{background:rgba(22,163,74,0.1);color:var(--green);}
+.cc-body{padding:20px 28px 28px;}
+.cc-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--ink);margin-bottom:8px;}
+.cc-desc{font-size:14px;color:var(--text2);line-height:1.6;margin-bottom:20px;}
+.cc-meta{display:flex;gap:16px;margin-bottom:20px;}
+.cc-meta-item{font-family:'Syne',sans-serif;font-size:11px;font-weight:600;color:var(--text2);display:flex;align-items:center;gap:4px;}
+.cc-footer{display:flex;align-items:center;justify-content:space-between;padding-top:20px;border-top:1px solid var(--border);}
+.cc-price{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--violet);}
+.cc-price span{font-size:12px;font-weight:600;color:var(--text2);text-decoration:line-through;margin-left:6px;}
+.cc-enroll{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--violet);text-decoration:none;cursor:none;letter-spacing:1px;}
+
+/* FACULTY */
+.faculty-section{padding:100px 60px;background:var(--paper2);}
+.faculty-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:60px;}
+.fac-card{background:white;border-radius:16px;overflow:hidden;border:1px solid var(--border);transition:all 0.3s;cursor:none;}
+.fac-card:hover{box-shadow:0 20px 50px rgba(79,53,210,0.1);transform:translateY(-4px);}
+.fac-img{height:200px;display:flex;align-items:center;justify-content:center;font-size:68px;position:relative;}
+.fac-img.v{background:linear-gradient(135deg,rgba(79,53,210,0.08),rgba(79,53,210,0.02));}
+.fac-img.a{background:linear-gradient(135deg,rgba(245,166,35,0.12),rgba(245,166,35,0.03));}
+.fac-img.g{background:linear-gradient(135deg,rgba(22,163,74,0.08),rgba(22,163,74,0.02));}
+.fac-subject{position:absolute;bottom:12px;left:12px;background:var(--violet);color:white;padding:4px 12px;border-radius:100px;font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;}
+.fac-info{padding:22px 24px;}
+.fac-name{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--ink);margin-bottom:4px;}
+.fac-role{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--violet);letter-spacing:1px;margin-bottom:10px;text-transform:uppercase;}
+.fac-bio{font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:14px;}
+.fac-meta{display:flex;gap:14px;}
+.fac-meta-i{font-family:'Syne',sans-serif;font-size:11px;font-weight:600;color:var(--text2);}
+
+/* RESULTS */
+.results-section{padding:100px 60px;background:var(--ink2);position:relative;overflow:hidden;}
+.results-section::before{content:'TOPPERS';position:absolute;font-family:'Syne',sans-serif;font-weight:800;font-size:200px;color:rgba(255,255,255,0.03);top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;}
+.results-section .sec-tag{color:var(--amber);}
+.results-section .sec-tag::before{background:var(--amber);}
+.results-section .sec-title{color:white;}
+.results-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:60px;}
+.res-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:24px;text-align:center;transition:all 0.3s;cursor:none;}
+.res-card:hover{background:rgba(79,53,210,0.2);border-color:rgba(79,53,210,0.4);}
+.res-avatar{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--amber));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;color:white;font-size:22px;margin:0 auto 14px;}
+.res-name{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:white;margin-bottom:4px;}
+.res-exam{font-family:'Syne',sans-serif;font-size:10px;font-weight:600;color:rgba(255,255,255,0.45);letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;}
+.res-rank{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--amber);line-height:1;}
+.res-rank-lbl{font-family:'Syne',sans-serif;font-size:10px;color:rgba(255,255,255,0.45);margin-top:4px;letter-spacing:1px;text-transform:uppercase;}
+
+/* STATS */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:var(--violet);margin-top:60px;}
+.stat-box{padding:40px;text-align:center;border-right:1px solid rgba(255,255,255,0.15);}
+.stat-box:last-child{border-right:none;}
+.stat-n{font-family:'Syne',sans-serif;font-size:48px;font-weight:800;color:white;line-height:1;}
+.stat-l{font-family:'Syne',sans-serif;font-size:10px;font-weight:600;letter-spacing:3px;color:rgba(255,255,255,0.6);text-transform:uppercase;margin-top:8px;}
+
+/* TESTIMONIALS */
+.test-section{padding:100px 60px;background:var(--white);}
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:60px;}
+.test-card{background:var(--paper);border-radius:16px;padding:32px;border:1px solid var(--border);}
+.test-stars{color:var(--amber);font-size:14px;margin-bottom:16px;}
+.test-text{font-size:16px;line-height:1.8;color:var(--text);font-style:italic;margin-bottom:22px;}
+.test-author{display:flex;align-items:center;gap:12px;}
+.test-av{width:40px;height:40px;border-radius:50%;background:var(--violet);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;color:white;font-size:15px;}
+.test-name{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--ink);}
+.test-role{font-size:11px;color:var(--text2);margin-top:2px;}
+
+/* CTA */
+.cta-section{padding:100px 60px;background:var(--paper2);display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.cta-left .sec-title{font-size:clamp(36px,4vw,56px);}
+.cta-right{background:white;border-radius:20px;padding:44px;box-shadow:0 20px 60px rgba(79,53,210,0.08);}
+.cta-form-title{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--ink);margin-bottom:28px;}
+.form-group{margin-bottom:18px;}
+.form-label{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text2);display:block;margin-bottom:8px;}
+.form-input,.form-select,.form-textarea{width:100%;background:var(--paper);border:1.5px solid var(--border);color:var(--ink);padding:12px 16px;font-family:'Crimson Pro',serif;font-size:16px;outline:none;transition:border-color 0.3s;border-radius:8px;cursor:none;}
+.form-input:focus,.form-select:focus{border-color:var(--violet);background:white;}
+.form-select option{background:white;}
+.form-btn{width:100%;background:var(--violet);color:white;border:none;padding:15px;font-family:'Syne',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;cursor:none;transition:all 0.3s;border-radius:8px;text-transform:uppercase;}
+.form-btn:hover{background:var(--violet2);}
+.form-success{display:none;text-align:center;padding:32px 16px;}
+.form-success.show{display:block;}
+.fs-icon{font-size:48px;display:block;margin-bottom:14px;}
+.fs-title{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:var(--violet);margin-bottom:8px;}
+.fs-text{font-size:15px;color:var(--text2);line-height:1.7;}
+
+/* FOOTER */
+footer{background:var(--ink);padding:80px 60px 40px;}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:60px;}
+.footer-logo{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:white;text-decoration:none;display:block;margin-bottom:16px;cursor:none;}
+.footer-logo span{color:var(--violet2);}
+.footer-desc{font-size:14px;line-height:1.8;color:rgba(255,255,255,0.4);max-width:260px;}
+.footer-head{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--amber);margin-bottom:20px;}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.footer-links a{color:rgba(255,255,255,0.4);text-decoration:none;font-size:14px;transition:color 0.3s;cursor:none;}
+.footer-links a:hover{color:white;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.08);padding-top:28px;display:flex;justify-content:space-between;align-items:center;}
+.footer-copy{font-family:'Syne',sans-serif;font-size:11px;letter-spacing:1px;color:rgba(255,255,255,0.3);}
+
+/* PAGE HERO */
+.page-hero{padding:140px 60px 80px;background:linear-gradient(135deg,var(--ink),var(--ink2));text-align:center;}
+.page-hero .sec-tag{justify-content:center;}
+.page-hero .sec-title{color:white;font-size:clamp(44px,5vw,72px);}
+
+/* COURSES FULL PAGE */
+#courses-page{background:var(--paper);}
+.courses-full{padding:80px 60px 100px;}
+.course-full-card{background:white;border-radius:16px;border:1px solid var(--border);padding:36px;margin-bottom:20px;display:grid;grid-template-columns:1fr auto;gap:32px;align-items:start;transition:all 0.3s;cursor:none;}
+.course-full-card:hover{box-shadow:0 16px 50px rgba(79,53,210,0.1);border-color:rgba(79,53,210,0.3);}
+.cfc-icon{font-size:36px;margin-bottom:12px;display:block;}
+.cfc-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--ink);margin-bottom:8px;}
+.cfc-desc{font-size:15px;color:var(--text2);line-height:1.7;margin-bottom:16px;}
+.cfc-tags{display:flex;gap:8px;flex-wrap:wrap;}
+.cfc-tag{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:4px 12px;border-radius:100px;background:rgba(79,53,210,0.08);color:var(--violet);}
+.cfc-right{text-align:right;min-width:160px;}
+.cfc-price{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--violet);margin-bottom:4px;}
+.cfc-duration{font-family:'Syne',sans-serif;font-size:11px;color:var(--text2);font-weight:600;margin-bottom:16px;}
+.cfc-enroll{display:block;background:var(--violet);color:white;padding:12px 24px;font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-decoration:none;border-radius:6px;text-align:center;cursor:none;transition:background 0.3s;text-transform:uppercase;}
+.cfc-enroll:hover{background:var(--violet2);}
+
+/* CONTACT */
+#contact-page{background:var(--paper);}
+.contact-container{padding:100px 60px;display:grid;grid-template-columns:1fr 1fr;gap:80px;}
+.contact-form-box{background:white;border-radius:16px;padding:44px;box-shadow:0 20px 60px rgba(79,53,210,0.08);}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.fade-in{opacity:0;transform:translateY(28px);transition:opacity 0.8s,transform 0.8s;}
+.fade-in.visible{opacity:1;transform:translateY(0);}
+
+@media(max-width:768px){
+  nav{padding:16px 20px;} nav.scrolled{padding:12px 20px;}
+  .nav-links{display:none;}
+  .hero,.courses-grid,.faculty-grid,.test-grid,.results-grid,.stats-row,.footer-top,.cta-section,.contact-container{grid-template-columns:1fr;}
+  .hero::before{display:none;}
+  .hero-right{display:none;}
+  .hero-left,.courses-section,.faculty-section,.results-section,.test-section,.cta-section,.courses-full,.contact-container{padding-left:20px;padding-right:20px;}
+  .course-full-card{grid-template-columns:1fr;}
+  .cfc-right{text-align:left;}
+  .stat-box{border-right:none;border-bottom:1px solid rgba(255,255,255,0.15);}
+}
+</style>
+</head>
+<body>
+
+<div class="cur" id="cur"></div>
+<div class="cur-r" id="curR"></div>
+
+<nav id="nav">
+  <a href="#" class="nav-logo" onclick="show('home')">Apex<span>Academy</span></a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="show('home')">Home</a></li>
+    <li><a href="#" onclick="show('courses-page')">Courses</a></li>
+    <li><a href="#" onclick="show('contact-page')">Contact</a></li>
+    <li><a href="#" class="nav-enroll" onclick="show('home');setTimeout(()=>document.querySelector('.cta-section').scrollIntoView({behavior:'smooth'}),300)">Enroll Now</a></li>
+  </ul>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="page active">
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-pill"><span class="hero-pill-icon">🏆</span><span class="hero-pill-text">500+ Selections This Year</span></div>
+      <h1 class="hero-title">Where<br>Toppers<br>Are <em>Made.</em></h1>
+      <p class="hero-desc">Apex Academy has been Delhi's most trusted coaching institute for IIT-JEE, NEET, and Board exams. We don't just teach — we build champions.</p>
+      <div class="hero-btns">
+        <a href="#" class="btn-p" onclick="show('courses-page')">View Courses</a>
+        <a href="#" class="btn-o" onclick="show('contact-page')">Talk to Us</a>
+      </div>
+      <div class="hero-result-strip">
+        <div class="hrs-item"><div class="hrs-num">500+</div><div class="hrs-lbl">Selections</div></div>
+        <div class="hrs-item"><div class="hrs-num">12yr</div><div class="hrs-lbl">Experience</div></div>
+        <div class="hrs-item"><div class="hrs-num">98%</div><div class="hrs-lbl">Pass Rate</div></div>
+        <div class="hrs-item"><div class="hrs-num">4.9★</div><div class="hrs-lbl">Rating</div></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-visual">
+        <div class="result-card">
+          <div class="rc-badge">AIR 2024</div>
+          <div class="rc-top">
+            <div class="rc-avatar">A</div>
+            <div><div class="rc-name">Aarav Sharma</div><div class="rc-rank">IIT-JEE Advanced · AIR 47</div></div>
+          </div>
+          <div class="rc-score"><span class="rc-score-label">Score</span><span class="rc-score-val">98.6%</span></div>
+        </div>
+        <div class="result-card">
+          <div class="rc-badge">NEET 2024</div>
+          <div class="rc-top">
+            <div class="rc-avatar">P</div>
+            <div><div class="rc-name">Priya Gupta</div><div class="rc-rank">NEET UG · AIR 112</div></div>
+          </div>
+          <div class="rc-score"><span class="rc-score-label">Score</span><span class="rc-score-val">720/720</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COURSES PREVIEW -->
+  <section class="courses-section">
+    <div class="fade-in" style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:60px;">
+      <div><p class="sec-tag">What We Teach</p><h2 class="sec-title">Our <em>Flagship</em><br>Courses.</h2></div>
+      <a href="#" class="btn-o" onclick="show('courses-page')">All Courses</a>
+    </div>
+    <div class="courses-grid fade-in">
+      <div class="course-card">
+        <div class="cc-header"><div class="cc-icon v">⚛️</div><div class="cc-badge new">New Batch</div></div>
+        <div class="cc-body">
+          <div class="cc-title">IIT-JEE Foundation</div>
+          <div class="cc-desc">Comprehensive preparation for JEE Main & Advanced. Physics, Chemistry, Maths by IITian faculty.</div>
+          <div class="cc-meta"><div class="cc-meta-item">📅 2 Years</div><div class="cc-meta-item">👥 Class 11-12</div></div>
+          <div class="cc-footer"><div class="cc-price">₹85,000<span>₹1,10,000</span></div><a href="#" class="cc-enroll" onclick="show('courses-page')">Enroll →</a></div>
+        </div>
+      </div>
+      <div class="course-card">
+        <div class="cc-header"><div class="cc-icon a">🧬</div><div class="cc-badge hot">🔥 Most Popular</div></div>
+        <div class="cc-body">
+          <div class="cc-title">NEET Preparation</div>
+          <div class="cc-desc">Biology, Physics & Chemistry for NEET UG. 15+ years of NEET expertise. 300+ selections yearly.</div>
+          <div class="cc-meta"><div class="cc-meta-item">📅 1-2 Years</div><div class="cc-meta-item">👥 Class 11-12</div></div>
+          <div class="cc-footer"><div class="cc-price">₹75,000<span>₹95,000</span></div><a href="#" class="cc-enroll" onclick="show('courses-page')">Enroll →</a></div>
+        </div>
+      </div>
+      <div class="course-card">
+        <div class="cc-header"><div class="cc-icon g">📊</div><div class="cc-badge top">⭐ Top Rated</div></div>
+        <div class="cc-body">
+          <div class="cc-title">Board Exam Mastery</div>
+          <div class="cc-desc">Class 10 & 12 board exam preparation. CBSE & ICSE. Proven to boost scores by 20+ marks.</div>
+          <div class="cc-meta"><div class="cc-meta-item">📅 1 Year</div><div class="cc-meta-item">👥 Class 10 & 12</div></div>
+          <div class="cc-footer"><div class="cc-price">₹35,000<span>₹45,000</span></div><a href="#" class="cc-enroll" onclick="show('courses-page')">Enroll →</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FACULTY -->
+  <section class="faculty-section">
+    <div class="fade-in" style="text-align:center;max-width:600px;margin:0 auto 60px;">
+      <p class="sec-tag" style="justify-content:center;">Our Educators</p>
+      <h2 class="sec-title">Learn From the<br><em>Best.</em></h2>
+    </div>
+    <div class="faculty-grid fade-in">
+      <div class="fac-card">
+        <div class="fac-img v">👨‍🏫<div class="fac-subject">Physics</div></div>
+        <div class="fac-info">
+          <div class="fac-name">Dr. Anil Verma</div>
+          <div class="fac-role">Physics · IIT Bombay Alumni</div>
+          <div class="fac-bio">PhD in Physics from IIT Bombay. 15 years of JEE coaching. 200+ students selected to IITs.</div>
+          <div class="fac-meta"><div class="fac-meta-i">⭐ 4.9 rating</div><div class="fac-meta-i">👥 2,000+ students</div></div>
+        </div>
+      </div>
+      <div class="fac-card">
+        <div class="fac-img a">👩‍🏫<div class="fac-subject">Biology</div></div>
+        <div class="fac-info">
+          <div class="fac-name">Dr. Meena Patel</div>
+          <div class="fac-role">Biology · AIIMS Alumni</div>
+          <div class="fac-bio">MBBS from AIIMS. 12 years of NEET coaching. Her students consistently score 680+ in NEET.</div>
+          <div class="fac-meta"><div class="fac-meta-i">⭐ 4.9 rating</div><div class="fac-meta-i">👥 1,800+ students</div></div>
+        </div>
+      </div>
+      <div class="fac-card">
+        <div class="fac-img g">👨‍🏫<div class="fac-subject">Mathematics</div></div>
+        <div class="fac-info">
+          <div class="fac-name">Prof. Suresh Iyer</div>
+          <div class="fac-role">Maths · IIT Delhi Alumni</div>
+          <div class="fac-bio">B.Tech & M.Tech from IIT Delhi. Known for making calculus and algebra feel like child's play.</div>
+          <div class="fac-meta"><div class="fac-meta-i">⭐ 4.8 rating</div><div class="fac-meta-i">👥 2,200+ students</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="results-section">
+    <div class="fade-in" style="text-align:center;max-width:600px;margin:0 auto;">
+      <p class="sec-tag" style="justify-content:center;">Our Pride</p>
+      <h2 class="sec-title">Our <em style="color:var(--amber2);">Toppers</em><br>Speak for Us.</h2>
+    </div>
+    <div class="results-grid fade-in">
+      <div class="res-card"><div class="res-avatar">A</div><div class="res-name">Aarav Sharma</div><div class="res-exam">IIT-JEE Advanced</div><div class="res-rank">AIR 47</div><div class="res-rank-lbl">All India Rank</div></div>
+      <div class="res-card"><div class="res-avatar">P</div><div class="res-name">Priya Gupta</div><div class="res-exam">NEET UG</div><div class="res-rank">AIR 112</div><div class="res-rank-lbl">All India Rank</div></div>
+      <div class="res-card"><div class="res-avatar">R</div><div class="res-name">Rohit Mishra</div><div class="res-exam">IIT-JEE Main</div><div class="res-rank">99.8%</div><div class="res-rank-lbl">Percentile</div></div>
+      <div class="res-card"><div class="res-avatar">S</div><div class="res-name">Sneha Joshi</div><div class="res-exam">CBSE Board</div><div class="res-rank">99.6%</div><div class="res-rank-lbl">Score</div></div>
+    </div>
+    <div class="stats-row fade-in">
+      <div class="stat-box"><div class="stat-n">500+</div><div class="stat-l">IIT Selections</div></div>
+      <div class="stat-box"><div class="stat-n">300+</div><div class="stat-l">NEET Selections</div></div>
+      <div class="stat-box"><div class="stat-n">5,000+</div><div class="stat-l">Students Taught</div></div>
+      <div class="stat-box"><div class="stat-n">12 Yrs</div><div class="stat-l">Of Excellence</div></div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="test-section">
+    <div class="fade-in" style="text-align:center;">
+      <p class="sec-tag" style="justify-content:center;">Student Stories</p>
+      <h2 class="sec-title">What Our<br><em>Students Say.</em></h2>
+    </div>
+    <div class="test-grid fade-in">
+      <div class="test-card"><div class="test-stars">★★★★★</div><p class="test-text">Dr. Verma's physics classes are something else entirely. Complex concepts become crystal clear. Apex gave me my IIT dream.</p><div class="test-author"><div class="test-av">A</div><div><div class="test-name">Aarav Sharma</div><div class="test-role">IIT Delhi · CSE · AIR 47</div></div></div></div>
+      <div class="test-card"><div class="test-stars">★★★★★</div><p class="test-text">Dr. Meena ma'am knows NEET inside out. Her notes are better than any book. I couldn't have scored 720 without Apex.</p><div class="test-author"><div class="test-av">P</div><div><div class="test-name">Priya Gupta</div><div class="test-role">AIIMS Delhi · NEET AIR 112</div></div></div></div>
+      <div class="test-card"><div class="test-stars">★★★★★</div><p class="test-text">The test series and doubt sessions at Apex are exceptional. My board score went from 85% to 99.6%. Best decision ever.</p><div class="test-author"><div class="test-av">S</div><div><div class="test-name">Sneha Joshi</div><div class="test-role">CBSE Class 12 · 99.6%</div></div></div></div>
+    </div>
+  </section>
+
+  <!-- CTA / ENROLL FORM -->
+  <section class="cta-section">
+    <div class="cta-left fade-in">
+      <p class="sec-tag">Start Today</p>
+      <h2 class="sec-title">Your <em>Success</em><br>Story Starts<br>Here.</h2>
+      <p class="sec-text" style="margin-top:20px;">New batches starting every month. Limited seats. Enroll now and secure your spot with India's top coaching institute.</p>
+      <div style="margin-top:32px;display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;align-items:center;gap:12px;font-family:'Syne',sans-serif;font-size:13px;font-weight:600;color:var(--text2);">✅ Free Demo Class</div>
+        <div style="display:flex;align-items:center;gap:12px;font-family:'Syne',sans-serif;font-size:13px;font-weight:600;color:var(--text2);">✅ Scholarship Available</div>
+        <div style="display:flex;align-items:center;gap:12px;font-family:'Syne',sans-serif;font-size:13px;font-weight:600;color:var(--text2);">✅ EMI Options</div>
+        <div style="display:flex;align-items:center;gap:12px;font-family:'Syne',sans-serif;font-size:13px;font-weight:600;color:var(--text2);">✅ Study Material Included</div>
+      </div>
+    </div>
+    <div class="cta-right fade-in">
+      <div id="enrollFormContent">
+        <div class="cta-form-title">Free Counselling Session</div>
+        <div class="form-group"><label class="form-label">Student Name</label><input class="form-input" placeholder="Rahul Sharma" id="sn"></div>
+        <div class="form-group"><label class="form-label">Parent Phone</label><input class="form-input" placeholder="+91 98765 43210" id="sp"></div>
+        <div class="form-group"><label class="form-label">Class / Grade</label>
+          <select class="form-select">
+            <option>Class 9</option><option>Class 10</option>
+            <option selected>Class 11</option><option>Class 12</option>
+            <option>Class 12 Pass (Dropper)</option>
+          </select>
+        </div>
+        <div class="form-group"><label class="form-label">Target Exam</label>
+          <select class="form-select">
+            <option>IIT-JEE Main & Advanced</option>
+            <option>NEET UG</option>
+            <option>CBSE Board Exams</option>
+            <option>Foundation (Class 9-10)</option>
+          </select>
+        </div>
+        <button class="form-btn" onclick="submitEnroll()">Book Free Session</button>
+      </div>
+      <div class="form-success" id="enrollSuccess">
+        <span class="fs-icon">🎉</span>
+        <div class="fs-title">Session Booked!</div>
+        <p class="fs-text">Our counsellor will call you within 2 hours to schedule your free demo class. Welcome to Apex Academy!</p>
+        <br><a href="#" class="btn-o" style="margin-top:20px;" onclick="resetEnroll()">Book Another</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-top">
+      <div><a href="#" class="footer-logo" onclick="show('home')">Apex<span>Academy</span></a><p class="footer-desc">Delhi's most trusted coaching institute for IIT-JEE, NEET, and Board exams. Where toppers are made.</p></div>
+      <div><div class="footer-head">Navigate</div><ul class="footer-links"><li><a href="#" onclick="show('home')">Home</a></li><li><a href="#" onclick="show('courses-page')">Courses</a></li><li><a href="#" onclick="show('contact-page')">Contact</a></li></ul></div>
+      <div><div class="footer-head">Courses</div><ul class="footer-links"><li><a href="#">IIT-JEE</a></li><li><a href="#">NEET</a></li><li><a href="#">Board Exams</a></li><li><a href="#">Foundation</a></li></ul></div>
+      <div><div class="footer-head">Contact</div><ul class="footer-links"><li><a href="#">+91 98765 43210</a></li><li><a href="#">hello@apexacademy.in</a></li><li><a href="#">Rohini, New Delhi</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><div class="footer-copy">© 2026 APEX ACADEMY · ALL RIGHTS RESERVED · MADE BY PIXELPATH</div></div>
+  </footer>
+</div>
+
+<!-- COURSES PAGE -->
+<div id="courses-page" class="page">
+  <div class="page-hero">
+    <p class="sec-tag" style="justify-content:center;">All Programs</p>
+    <h1 class="sec-title">Our <em style="color:var(--amber2);">Courses.</em></h1>
+  </div>
+  <div class="courses-full">
+    <div class="course-full-card">
+      <div><span class="cfc-icon">⚛️</span><div class="cfc-title">IIT-JEE Main & Advanced (2 Year)</div><div class="cfc-desc">Complete preparation for both JEE Main and Advanced. Covers Physics, Chemistry, and Mathematics with IITian faculty. Weekly tests, doubt sessions, and all India mock tests included.</div><div class="cfc-tags"><span class="cfc-tag">Physics</span><span class="cfc-tag">Chemistry</span><span class="cfc-tag">Mathematics</span><span class="cfc-tag">Mock Tests</span><span class="cfc-tag">Study Material</span></div></div>
+      <div class="cfc-right"><div class="cfc-price">₹85,000</div><div class="cfc-duration">2 Years · Class 11-12</div><a href="#" class="cfc-enroll" onclick="show('home');setTimeout(()=>document.querySelector('.cta-section').scrollIntoView({behavior:'smooth'}),300)">Enroll Now</a></div>
+    </div>
+    <div class="course-full-card">
+      <div><span class="cfc-icon">⚛️</span><div class="cfc-title">IIT-JEE Crash Course (1 Year)</div><div class="cfc-desc">Intensive 1-year program for Class 12 students and droppers targeting JEE Main. Focus on high-weightage topics, exam strategy, and rapid revision.</div><div class="cfc-tags"><span class="cfc-tag">Physics</span><span class="cfc-tag">Chemistry</span><span class="cfc-tag">Mathematics</span><span class="cfc-tag">Crash Course</span></div></div>
+      <div class="cfc-right"><div class="cfc-price">₹55,000</div><div class="cfc-duration">1 Year · Class 12 / Dropper</div><a href="#" class="cfc-enroll" onclick="show('home');setTimeout(()=>document.querySelector('.cta-section').scrollIntoView({behavior:'smooth'}),300)">Enroll Now</a></div>
+    </div>
+    <div class="course-full-card">
+      <div><span class="cfc-icon">🧬</span><div class="cfc-title">NEET UG Preparation (2 Year)</div><div class="cfc-desc">Comprehensive NEET preparation with Biology, Physics, and Chemistry. AIIMS-alumni faculty. 300+ selections every year. Highest scoring students in Delhi.</div><div class="cfc-tags"><span class="cfc-tag">Biology</span><span class="cfc-tag">Physics</span><span class="cfc-tag">Chemistry</span><span class="cfc-tag">NCERT Focus</span></div></div>
+      <div class="cfc-right"><div class="cfc-price">₹75,000</div><div class="cfc-duration">2 Years · Class 11-12</div><a href="#" class="cfc-enroll" onclick="show('home');setTimeout(()=>document.querySelector('.cta-section').scrollIntoView({behavior:'smooth'}),300)">Enroll Now</a></div>
+    </div>
+    <div class="course-full-card">
+      <div><span class="cfc-icon">📊</span><div class="cfc-title">CBSE Board Mastery (Class 12)</div><div class="cfc-desc">Science and Commerce streams. Expert teachers for all subjects. Students average 95%+ scores. Includes complete NCERT coverage, sample papers, and revision sessions.</div><div class="cfc-tags"><span class="cfc-tag">Science</span><span class="cfc-tag">Commerce</span><span class="cfc-tag">CBSE</span><span class="cfc-tag">Sample Papers</span></div></div>
+      <div class="cfc-right"><div class="cfc-price">₹35,000</div><div class="cfc-duration">1 Year · Class 12</div><a href="#" class="cfc-enroll" onclick="show('home');setTimeout(()=>document.querySelector('.cta-section').scrollIntoView({behavior:'smooth'}),300)">Enroll Now</a></div>
+    </div>
+    <div class="course-full-card">
+      <div><span class="cfc-icon">🎯</span><div class="cfc-title">Foundation Program (Class 9-10)</div><div class="cfc-desc">Early preparation for competitive exams. Builds strong conceptual foundation in Science and Maths. Prepares students for Olympiads and scholarship tests.</div><div class="cfc-tags"><span class="cfc-tag">Science</span><span class="cfc-tag">Mathematics</span><span class="cfc-tag">Olympiad Prep</span></div></div>
+      <div class="cfc-right"><div class="cfc-price">₹28,000</div><div class="cfc-duration">1 Year · Class 9-10</div><a href="#" class="cfc-enroll" onclick="show('home');setTimeout(()=>document.querySelector('.cta-section').scrollIntoView({behavior:'smooth'}),300)">Enroll Now</a></div>
+    </div>
+    <div style="text-align:center;margin-top:40px;">
+      <a href="#" class="btn-p" onclick="show('home');setTimeout(()=>document.querySelector('.cta-section').scrollIntoView({behavior:'smooth'}),300)">Book Free Demo Class</a>
+    </div>
+  </div>
+  <footer><div class="footer-bottom" style="padding:28px 60px;border-top:1px solid rgba(255,255,255,0.08);background:var(--ink);"><div class="footer-copy">© 2026 APEX ACADEMY · MADE BY PIXELPATH</div></div></footer>
+</div>
+
+<!-- CONTACT PAGE -->
+<div id="contact-page" class="page">
+  <div class="contact-container">
+    <div>
+      <p class="sec-tag">Reach Out</p>
+      <h2 class="sec-title" style="margin-top:16px;">We're Here<br>to <em>Guide You.</em></h2>
+      <p class="sec-text" style="margin-top:20px;">Have questions about courses, fees, or admissions? Our counsellors are available 6 days a week to help you choose the right path.</p>
+      <div style="margin-top:32px;display:flex;flex-direction:column;gap:14px;">
+        <div class="result-card" style="animation:none;box-shadow:0 4px 20px rgba(79,53,210,0.08);">
+          <div style="display:flex;gap:14px;align-items:center;">
+            <span style="font-size:22px;">📍</span>
+            <div><div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;color:var(--violet);text-transform:uppercase;margin-bottom:4px;">Address</div><div style="font-size:14px;color:var(--text);">Sector 7, Rohini, New Delhi - 110085</div></div>
+          </div>
+        </div>
+        <div class="result-card" style="animation:none;box-shadow:0 4px 20px rgba(79,53,210,0.08);">
+          <div style="display:flex;gap:14px;align-items:center;">
+            <span style="font-size:22px;">📞</span>
+            <div><div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;color:var(--violet);text-transform:uppercase;margin-bottom:4px;">Phone</div><div style="font-size:14px;color:var(--text);">+91 98765 43210</div></div>
+          </div>
+        </div>
+        <div class="result-card" style="animation:none;box-shadow:0 4px 20px rgba(79,53,210,0.08);">
+          <div style="display:flex;gap:14px;align-items:center;">
+            <span style="font-size:22px;">🕐</span>
+            <div><div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;color:var(--violet);text-transform:uppercase;margin-bottom:4px;">Office Hours</div><div style="font-size:14px;color:var(--text);">Mon–Sat: 9am–6pm</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form-box">
+      <div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--ink);margin-bottom:28px;">Send a Message</div>
+      <div class="form-group"><label class="form-label">Your Name</label><input class="form-input" placeholder="Rahul Sharma"></div>
+      <div class="form-group"><label class="form-label">Phone</label><input class="form-input" placeholder="+91 98765 43210"></div>
+      <div class="form-group"><label class="form-label">Subject</label>
+        <select class="form-select">
+          <option>Course Enquiry</option><option>Admissions</option>
+          <option>Scholarship</option><option>Feedback</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label">Message</label><textarea class="form-textarea" style="min-height:130px;" placeholder="How can we help?"></textarea></div>
+      <button class="form-btn" onclick="submitContact(this)">Send Message</button>
+    </div>
+  </div>
+  <footer><div class="footer-bottom" style="padding:28px 60px;border-top:1px solid rgba(255,255,255,0.08);background:var(--ink);"><div class="footer-copy">© 2026 APEX ACADEMY · MADE BY PIXELPATH</div></div></footer>
+</div>
+
+<script>
+const cur=document.getElementById('cur'),cr=document.getElementById('curR');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx-5+'px';cur.style.top=my-5+'px';});
+(function a(){rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;cr.style.left=rx-14+'px';cr.style.top=ry-14+'px';requestAnimationFrame(a);})();
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>50));
+function show(id){document.querySelectorAll('.page').forEach(p=>{p.classList.remove('active');p.style.display='none';});const pg=document.getElementById(id);pg.style.display='block';pg.classList.add('active');window.scrollTo(0,0);observeFade();}
+function observeFade(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:0.1});document.querySelectorAll('.fade-in').forEach(el=>io.observe(el));}
+observeFade();
+function submitEnroll(){const sn=document.getElementById('sn').value,sp=document.getElementById('sp').value;if(!sn||!sp){alert('Please enter student name and phone.');return;}document.getElementById('enrollFormContent').style.display='none';document.getElementById('enrollSuccess').classList.add('show');}
+function resetEnroll(){document.getElementById('enrollFormContent').style.display='block';document.getElementById('enrollSuccess').classList.remove('show');}
+function submitContact(btn){btn.textContent='Sent! ✓';btn.style.background='var(--green)';setTimeout(()=>{btn.textContent='Send Message';btn.style.background='';},3000);}
+</script>
+</body>
+</html>

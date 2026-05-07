@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spice Garden — Authentic Indian Cuisine</title>
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Josefin+Sans:wght@300;400;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --saffron: #e8621a;
+  --saffron2: #f5874a;
+  --turmeric: #d4a017;
+  --cream: #fdf6ec;
+  --cream2: #f5e6cc;
+  --dark: #1a0f00;
+  --dark2: #2d1a00;
+  --dark3: #3d2800;
+  --text: #4a3520;
+  --text2: #8a6a40;
+  --white: #fffdf8;
+  --border: rgba(212,160,23,0.25);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--cream); color: var(--text); font-family: 'Lora', serif; overflow-x: hidden; cursor: none; }
+
+/* Cursor */
+.cursor { width:10px; height:10px; background:var(--saffron); border-radius:50%; position:fixed; pointer-events:none; z-index:9999; transition:transform 0.1s; }
+.cursor-ring { width:32px; height:32px; border:1.5px solid var(--saffron); border-radius:50%; position:fixed; pointer-events:none; z-index:9998; transition:all 0.3s ease; opacity:0.5; }
+
+/* Texture overlay */
+body::after { content:''; position:fixed; inset:0; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='4' height='4' fill='%23d4a017' opacity='0.03'/%3E%3Ccircle cx='1' cy='1' r='0.5' fill='%23e8621a' opacity='0.04'/%3E%3C/svg%3E"); pointer-events:none; z-index:999; }
+
+/* NAV */
+nav { position:fixed; top:0; left:0; right:0; z-index:500; padding:24px 60px; display:flex; align-items:center; justify-content:space-between; transition:all 0.4s; }
+nav.scrolled { background:rgba(253,246,236,0.97); backdrop-filter:blur(20px); padding:16px 60px; border-bottom:1px solid var(--border); box-shadow:0 4px 30px rgba(232,98,26,0.08); }
+.nav-logo { font-family:'Yeseva One',serif; font-size:26px; color:var(--saffron); text-decoration:none; cursor:none; letter-spacing:1px; }
+.nav-logo span { color:var(--turmeric); }
+.nav-links { display:flex; gap:40px; list-style:none; }
+.nav-links a { color:var(--text2); text-decoration:none; font-family:'Josefin Sans',sans-serif; font-size:11px; letter-spacing:3px; text-transform:uppercase; transition:color 0.3s; cursor:none; }
+.nav-links a:hover { color:var(--saffron); }
+.nav-reserve { background:var(--saffron); color:white !important; padding:10px 24px !important; }
+.nav-reserve:hover { background:var(--saffron2) !important; }
+
+/* PAGE SYSTEM */
+.page { display:none; }
+.page.active { display:block; }
+
+/* ===== HOME ===== */
+#home { display:block; }
+
+/* HERO */
+.hero { min-height:100vh; display:grid; grid-template-columns:1fr 1fr; position:relative; overflow:hidden; }
+.hero-left { display:flex; flex-direction:column; justify-content:center; padding:140px 60px 80px; position:relative; z-index:2; }
+.hero-spice { font-family:'Josefin Sans',sans-serif; font-size:10px; letter-spacing:6px; color:var(--turmeric); text-transform:uppercase; margin-bottom:28px; opacity:0; animation:fadeUp 0.8s 0.2s forwards; display:flex; align-items:center; gap:12px; }
+.hero-spice::before { content:''; width:30px; height:1px; background:var(--turmeric); }
+.hero-title { font-family:'Yeseva One',serif; font-size:clamp(52px,5.5vw,84px); line-height:1.05; color:var(--dark); margin-bottom:28px; opacity:0; animation:fadeUp 0.8s 0.4s forwards; }
+.hero-title em { color:var(--saffron); font-style:italic; display:block; }
+.hero-desc { font-size:17px; line-height:1.9; color:var(--text2); max-width:400px; margin-bottom:48px; opacity:0; animation:fadeUp 0.8s 0.6s forwards; }
+.hero-btns { display:flex; gap:16px; opacity:0; animation:fadeUp 0.8s 0.8s forwards; }
+.btn-primary { background:var(--saffron); color:white; padding:15px 36px; font-family:'Josefin Sans',sans-serif; font-size:11px; letter-spacing:3px; text-transform:uppercase; border:none; cursor:none; transition:all 0.3s; text-decoration:none; display:inline-block; }
+.btn-primary:hover { background:var(--saffron2); transform:translateY(-2px); box-shadow:0 12px 30px rgba(232,98,26,0.3); }
+.btn-outline { background:transparent; color:var(--dark); padding:15px 36px; font-family:'Josefin Sans',sans-serif; font-size:11px; letter-spacing:3px; text-transform:uppercase; border:1.5px solid var(--border); cursor:none; transition:all 0.3s; text-decoration:none; display:inline-block; }
+.btn-outline:hover { border-color:var(--saffron); color:var(--saffron); }
+
+.hero-right { position:relative; background:linear-gradient(135deg, #3d1a00, #5c2800, #2a1000); overflow:hidden; }
+.hero-right-overlay { position:absolute; inset:0; background:linear-gradient(to right, var(--cream) 0%, transparent 20%); z-index:1; }
+.hero-food-art { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; }
+.food-circle { width:380px; height:380px; border-radius:50%; background:radial-gradient(circle at 40% 35%, #8b3a00, #4a1a00, #1a0800); box-shadow:0 0 100px rgba(232,98,26,0.2), inset 0 0 60px rgba(0,0,0,0.5); animation:float 5s ease-in-out infinite; display:flex; align-items:center; justify-content:center; font-size:80px; }
+.hero-badges { position:absolute; bottom:60px; right:40px; z-index:2; display:flex; flex-direction:column; gap:12px; }
+.hero-badge { background:white; border:1px solid var(--border); padding:16px 20px; text-align:center; box-shadow:0 8px 30px rgba(0,0,0,0.08); }
+.badge-num { font-family:'Yeseva One',serif; font-size:28px; color:var(--saffron); line-height:1; }
+.badge-txt { font-family:'Josefin Sans',sans-serif; font-size:9px; letter-spacing:2px; color:var(--text2); text-transform:uppercase; margin-top:4px; }
+
+/* MARQUEE */
+.marquee-wrap { background:var(--saffron); padding:14px 0; overflow:hidden; }
+.marquee-track { display:flex; animation:marquee 20s linear infinite; width:max-content; }
+.marquee-item { font-family:'Josefin Sans',sans-serif; font-size:11px; letter-spacing:4px; color:white; padding:0 40px; text-transform:uppercase; white-space:nowrap; opacity:0.9; }
+.marquee-dot { color:var(--turmeric); margin-right:40px; }
+
+/* ABOUT */
+.about-section { padding:120px 60px; display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; background:var(--white); }
+.sec-tag { font-family:'Josefin Sans',sans-serif; font-size:10px; letter-spacing:5px; color:var(--turmeric); text-transform:uppercase; margin-bottom:20px; display:flex; align-items:center; gap:12px; }
+.sec-tag::before { content:''; width:24px; height:1px; background:var(--turmeric); }
+.sec-title { font-family:'Yeseva One',serif; font-size:clamp(36px,3.5vw,54px); line-height:1.15; color:var(--dark); margin-bottom:24px; }
+.sec-title em { color:var(--saffron); font-style:italic; }
+.sec-text { font-size:16px; line-height:1.9; color:var(--text2); margin-bottom:16px; }
+.about-visual { position:relative; height:500px; }
+.av-main { position:absolute; right:0; top:0; width:85%; height:380px; background:linear-gradient(135deg, #3d1a00, #6b3000); display:flex; align-items:center; justify-content:center; font-size:100px; }
+.av-badge { position:absolute; bottom:0; left:0; background:var(--saffron); color:white; padding:24px 28px; }
+.av-badge-num { font-family:'Yeseva One',serif; font-size:36px; line-height:1; }
+.av-badge-txt { font-family:'Josefin Sans',sans-serif; font-size:9px; letter-spacing:2px; margin-top:6px; opacity:0.9; text-transform:uppercase; }
+.stats { display:flex; gap:40px; margin-top:40px; padding-top:40px; border-top:1px solid var(--border); }
+.stat-num { font-family:'Yeseva One',serif; font-size:40px; color:var(--saffron); line-height:1; }
+.stat-lbl { font-family:'Josefin Sans',sans-serif; font-size:10px; letter-spacing:2px; color:var(--text2); text-transform:uppercase; margin-top:6px; }
+
+/* MENU */
+.menu-section { padding:120px 60px; background:var(--cream); }
+.menu-header { display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:60px; }
+.menu-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.menu-card { background:white; border:1px solid var(--border); padding:32px; transition:all 0.4s; cursor:none; position:relative; overflow:hidden; }
+.menu-card::after { content:''; position:absolute; bottom:0; left:0; right:0; height:3px; background:var(--saffron); transform:scaleX(0); transition:transform 0.4s; }
+.menu-card:hover { transform:translateY(-6px); box-shadow:0 20px 50px rgba(232,98,26,0.12); }
+.menu-card:hover::after { transform:scaleX(1); }
+.mc-emoji { font-size:36px; margin-bottom:16px; display:block; }
+.mc-name { font-family:'Yeseva One',serif; font-size:20px; color:var(--dark); margin-bottom:8px; }
+.mc-desc { font-size:13px; color:var(--text2); line-height:1.7; margin-bottom:20px; }
+.mc-footer { display:flex; align-items:center; justify-content:space-between; }
+.mc-price { font-family:'Yeseva One',serif; font-size:22px; color:var(--saffron); }
+.mc-tag { font-family:'Josefin Sans',sans-serif; font-size:9px; letter-spacing:2px; color:var(--turmeric); border:1px solid var(--border); padding:4px 10px; text-transform:uppercase; }
+.mc-veg { width:14px; height:14px; border:1.5px solid green; display:flex; align-items:center; justify-content:center; }
+.mc-veg-dot { width:7px; height:7px; background:green; border-radius:50%; }
+
+/* EXPERIENCE */
+.exp-section { padding:120px 60px; background:var(--dark); }
+.exp-section .sec-title { color:var(--cream); }
+.exp-section .sec-text { color:rgba(253,246,236,0.6); }
+.exp-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; margin-top:60px; }
+.exp-card { background:var(--dark2); padding:48px 36px; border:1px solid rgba(212,160,23,0.1); transition:all 0.3s; cursor:none; }
+.exp-card:hover { background:var(--dark3); border-color:var(--saffron); }
+.exp-icon { font-size:40px; margin-bottom:24px; display:block; }
+.exp-title { font-family:'Yeseva One',serif; font-size:22px; color:var(--cream); margin-bottom:12px; }
+.exp-text { font-size:14px; line-height:1.8; color:rgba(253,246,236,0.55); }
+
+/* TESTIMONIALS */
+.test-section { padding:120px 60px; background:var(--cream2); }
+.test-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:60px; }
+.test-card { background:white; border:1px solid var(--border); padding:36px; position:relative; }
+.test-quote { font-family:'Yeseva One',serif; font-size:60px; color:var(--saffron); opacity:0.2; position:absolute; top:16px; left:28px; line-height:1; }
+.test-text { font-style:italic; font-size:15px; line-height:1.8; color:var(--text); margin-top:28px; margin-bottom:24px; }
+.test-author { display:flex; align-items:center; gap:14px; }
+.test-avatar { width:42px; height:42px; border-radius:50%; background:var(--saffron); display:flex; align-items:center; justify-content:center; font-family:'Yeseva One',serif; color:white; font-size:16px; }
+.test-name { font-family:'Josefin Sans',sans-serif; font-size:13px; font-weight:600; letter-spacing:1px; color:var(--dark); }
+.test-role { font-family:'Josefin Sans',sans-serif; font-size:10px; letter-spacing:2px; color:var(--text2); margin-top:2px; }
+.stars { color:var(--saffron); font-size:12px; margin-bottom:4px; }
+
+/* RESERVATION CTA */
+.cta-section { padding:120px 60px; text-align:center; background:var(--saffron); position:relative; overflow:hidden; }
+.cta-bg { position:absolute; inset:0; background-image:radial-gradient(circle at 30% 50%, rgba(255,255,255,0.08) 0%, transparent 60%), radial-gradient(circle at 70% 50%, rgba(0,0,0,0.1) 0%, transparent 60%); }
+.cta-section .sec-tag { justify-content:center; color:rgba(255,255,255,0.7); }
+.cta-section .sec-tag::before { background:rgba(255,255,255,0.5); }
+.cta-section .sec-title { color:white; font-size:clamp(40px,4vw,64px); }
+.cta-section .sec-text { color:rgba(255,255,255,0.8); max-width:480px; margin:0 auto 48px; }
+.btn-white { background:white; color:var(--saffron); padding:16px 40px; font-family:'Josefin Sans',sans-serif; font-size:11px; letter-spacing:3px; text-transform:uppercase; border:none; cursor:none; transition:all 0.3s; text-decoration:none; display:inline-block; margin:0 8px; }
+.btn-white:hover { background:var(--cream); transform:translateY(-2px); }
+.btn-white-outline { background:transparent; color:white; padding:16px 40px; font-family:'Josefin Sans',sans-serif; font-size:11px; letter-spacing:3px; text-transform:uppercase; border:2px solid rgba(255,255,255,0.5); cursor:none; transition:all 0.3s; text-decoration:none; display:inline-block; margin:0 8px; }
+.btn-white-outline:hover { border-color:white; }
+
+/* FOOTER */
+footer { background:var(--dark); padding:80px 60px 40px; }
+.footer-top { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:60px; margin-bottom:60px; }
+.footer-logo { font-family:'Yeseva One',serif; font-size:24px; color:var(--saffron); text-decoration:none; display:block; margin-bottom:16px; cursor:none; }
+.footer-desc { font-size:14px; line-height:1.8; color:rgba(253,246,236,0.5); max-width:260px; }
+.footer-head { font-family:'Josefin Sans',sans-serif; font-size:10px; letter-spacing:4px; text-transform:uppercase; color:var(--turmeric); margin-bottom:20px; }
+.footer-links { list-style:none; display:flex; flex-direction:column; gap:10px; }
+.footer-links a { color:rgba(253,246,236,0.5); text-decoration:none; font-size:14px; transition:color 0.3s; cursor:none; }
+.footer-links a:hover { color:var(--cream); }
+.footer-bottom { border-top:1px solid rgba(212,160,23,0.15); padding-top:28px; display:flex; justify-content:space-between; align-items:center; }
+.footer-copy { font-family:'Josefin Sans',sans-serif; font-size:10px; letter-spacing:2px; color:rgba(253,246,236,0.35); }
+
+/* ===== MENU PAGE ===== */
+#menu { background:var(--cream); }
+.page-hero { padding:140px 60px 80px; background:linear-gradient(135deg, var(--dark) 0%, var(--dark2) 100%); text-align:center; }
+.page-hero .sec-tag { justify-content:center; }
+.page-hero .sec-title { color:var(--cream); font-size:clamp(48px,5vw,76px); }
+.full-menu-wrap { padding:80px 60px 120px; }
+.fm-section-title { font-family:'Yeseva One',serif; font-size:32px; color:var(--saffron); font-style:italic; border-bottom:1px solid var(--border); padding-bottom:16px; margin-bottom:36px; margin-top:60px; display:flex; align-items:center; gap:16px; }
+.fm-grid { display:grid; grid-template-columns:1fr 1fr; gap:2px; margin-bottom:20px; }
+.fm-item { background:white; padding:24px 32px; display:flex; justify-content:space-between; align-items:center; border:1px solid var(--border); transition:all 0.3s; cursor:none; }
+.fm-item:hover { background:var(--cream2); }
+.fm-left { flex:1; }
+.fm-name { font-family:'Lora',serif; font-size:17px; font-weight:600; color:var(--dark); margin-bottom:4px; display:flex; align-items:center; gap:10px; }
+.fm-desc { font-size:12px; color:var(--text2); }
+.fm-price { font-family:'Yeseva One',serif; font-size:20px; color:var(--saffron); margin-left:24px; }
+.veg-icon { width:12px; height:12px; border:1.5px solid green; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+.veg-dot { width:6px; height:6px; background:green; border-radius:50%; }
+.nveg-icon { width:12px; height:12px; border:1.5px solid #c0392b; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+.nveg-dot { width:6px; height:6px; background:#c0392b; border-radius:50%; }
+
+/* ===== RESERVATION PAGE ===== */
+#reservation { background:var(--cream); }
+.res-container { padding:140px 60px 120px; display:grid; grid-template-columns:1fr 1fr; gap:80px; }
+.res-detail { display:flex; gap:16px; padding:20px 24px; background:white; border:1px solid var(--border); margin-bottom:16px; }
+.rd-icon { font-size:20px; }
+.rd-label { font-family:'Josefin Sans',sans-serif; font-size:10px; letter-spacing:3px; color:var(--turmeric); text-transform:uppercase; margin-bottom:4px; }
+.rd-value { font-size:15px; color:var(--text); line-height:1.6; }
+.res-form { background:white; border:1px solid var(--border); padding:48px; box-shadow:0 20px 60px rgba(232,98,26,0.08); }
+.form-title { font-family:'Yeseva One',serif; font-size:28px; color:var(--dark); margin-bottom:36px; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.form-group { margin-bottom:20px; }
+.form-label { font-family:'Josefin Sans',sans-serif; font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--text2); display:block; margin-bottom:8px; }
+.form-input, .form-select, .form-textarea { width:100%; background:var(--cream); border:1px solid var(--border); color:var(--dark); padding:13px 16px; font-family:'Lora',serif; font-size:15px; outline:none; transition:border-color 0.3s; cursor:none; }
+.form-input:focus, .form-select:focus, .form-textarea:focus { border-color:var(--saffron); background:white; }
+.form-select option { background:white; }
+.form-textarea { resize:vertical; min-height:90px; }
+.form-btn { width:100%; background:var(--saffron); color:white; border:none; padding:16px; font-family:'Josefin Sans',sans-serif; font-size:12px; letter-spacing:4px; text-transform:uppercase; cursor:none; transition:all 0.3s; margin-top:8px; }
+.form-btn:hover { background:var(--saffron2); }
+.form-success { display:none; text-align:center; padding:40px 20px; }
+.form-success.show { display:block; }
+.success-emoji { font-size:52px; margin-bottom:16px; display:block; }
+.success-title { font-family:'Yeseva One',serif; font-size:28px; color:var(--saffron); margin-bottom:10px; }
+.success-text { font-size:15px; color:var(--text2); line-height:1.7; }
+
+/* ===== CONTACT ===== */
+#contact { background:var(--cream); }
+.contact-wrap { padding:140px 60px 120px; display:grid; grid-template-columns:1fr 1fr; gap:80px; }
+.contact-map { background:linear-gradient(135deg, var(--dark), var(--dark2)); min-height:300px; display:flex; align-items:center; justify-content:center; margin-top:32px; position:relative; overflow:hidden; }
+.map-bg { font-family:'Yeseva One',serif; font-size:120px; color:rgba(232,98,26,0.07); position:absolute; user-select:none; }
+.map-content { position:relative; z-index:2; text-align:center; }
+.map-pin { font-size:40px; display:block; margin-bottom:12px; }
+.map-title { font-family:'Yeseva One',serif; font-size:20px; color:var(--saffron); font-style:italic; }
+.map-sub { font-family:'Josefin Sans',sans-serif; font-size:10px; letter-spacing:3px; color:rgba(253,246,236,0.5); margin-top:6px; }
+.contact-form-wrap { background:white; border:1px solid var(--border); padding:48px; }
+
+/* ANIMATIONS */
+@keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-16px)} }
+@keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+.fade-in { opacity:0; transform:translateY(32px); transition:opacity 0.8s,transform 0.8s; }
+.fade-in.visible { opacity:1; transform:translateY(0); }
+
+@media(max-width:768px){
+  nav{padding:18px 20px;} nav.scrolled{padding:12px 20px;}
+  .nav-links{display:none;}
+  .hero,.about-section,.exp-grid,.test-grid,.footer-top,.res-container,.contact-wrap{grid-template-columns:1fr;}
+  .hero-right{display:none;}
+  .hero-left,.about-section,.menu-section,.exp-section,.test-section,.cta-section,.full-menu-wrap,.res-container,.contact-wrap{padding-left:20px;padding-right:20px;}
+  .menu-grid,.fm-grid{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="ring"></div>
+
+<nav id="nav">
+  <a href="#" class="nav-logo" onclick="show('home')">Spice<span>Garden</span></a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="show('home')">Home</a></li>
+    <li><a href="#" onclick="show('menu')">Menu</a></li>
+    <li><a href="#" onclick="show('contact')">Contact</a></li>
+    <li><a href="#" class="nav-reserve" onclick="show('reservation')">Reserve</a></li>
+  </ul>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="page active">
+  <section class="hero">
+    <div class="hero-left">
+      <p class="hero-spice">Est. 1998 · New Delhi</p>
+      <h1 class="hero-title">A Celebration<br>of <em>Indian Flavours.</em></h1>
+      <p class="hero-desc">Crafted from generations-old recipes, our kitchen brings the soul of Indian cuisine to your table — bold, fragrant, unforgettable.</p>
+      <div class="hero-btns">
+        <a href="#" class="btn-primary" onclick="show('menu')">Explore Menu</a>
+        <a href="#" class="btn-outline" onclick="show('reservation')">Book a Table</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-right-overlay"></div>
+      <div class="hero-food-art"><div class="food-circle">🍛</div></div>
+      <div class="hero-badges">
+        <div class="hero-badge"><div class="badge-num">25+</div><div class="badge-txt">Years of Taste</div></div>
+        <div class="hero-badge"><div class="badge-num">4.9★</div><div class="badge-txt">Google Rating</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="marquee-item"><span class="marquee-dot">✦</span> BUTTER CHICKEN</span>
+      <span class="marquee-item"><span class="marquee-dot">✦</span> DAL MAKHANI</span>
+      <span class="marquee-item"><span class="marquee-dot">✦</span> BIRYANI SPECIALS</span>
+      <span class="marquee-item"><span class="marquee-dot">✦</span> TANDOOR NIGHTS</span>
+      <span class="marquee-item"><span class="marquee-dot">✦</span> LIVE GHAZALS</span>
+      <span class="marquee-item"><span class="marquee-dot">✦</span> FAMILY DINING</span>
+      <span class="marquee-item"><span class="marquee-dot">✦</span> BUTTER CHICKEN</span>
+      <span class="marquee-item"><span class="marquee-dot">✦</span> DAL MAKHANI</span>
+      <span class="marquee-item"><span class="marquee-dot">✦</span> BIRYANI SPECIALS</span>
+      <span class="marquee-item"><span class="marquee-dot">✦</span> TANDOOR NIGHTS</span>
+      <span class="marquee-item"><span class="marquee-dot">✦</span> LIVE GHAZALS</span>
+      <span class="marquee-item"><span class="marquee-dot">✦</span> FAMILY DINING</span>
+    </div>
+  </div>
+
+  <section class="about-section">
+    <div class="fade-in">
+      <p class="sec-tag">Our Story</p>
+      <h2 class="sec-title">Food is our<br><em>Love Language.</em></h2>
+      <p class="sec-text">Since 1998, Spice Garden has been serving the authentic flavours of India. Every dish is a tribute to the regional recipes passed down through generations in our founder's family.</p>
+      <p class="sec-text">From the smoky depths of our tandoor to the slow-simmered gravies, we cook with patience, passion, and the finest locally-sourced ingredients.</p>
+      <div class="stats">
+        <div><div class="stat-num">25+</div><div class="stat-lbl">Years Old</div></div>
+        <div><div class="stat-num">80+</div><div class="stat-lbl">Dishes</div></div>
+        <div><div class="stat-num">1L+</div><div class="stat-lbl">Happy Guests</div></div>
+      </div>
+    </div>
+    <div class="about-visual fade-in">
+      <div class="av-main">🫕</div>
+      <div class="av-badge"><div class="av-badge-num">#1</div><div class="av-badge-txt">Indian Restaurant<br>in Delhi</div></div>
+    </div>
+  </section>
+
+  <section class="menu-section">
+    <div class="menu-header fade-in">
+      <div>
+        <p class="sec-tag">Our Menu</p>
+        <h2 class="sec-title">Signature<br><em>Dishes.</em></h2>
+      </div>
+      <a href="#" class="btn-outline" onclick="show('menu')">Full Menu</a>
+    </div>
+    <div class="menu-grid fade-in">
+      <div class="menu-card">
+        <span class="mc-emoji">🍗</span>
+        <div class="mc-name">Butter Chicken</div>
+        <div class="mc-desc">Slow-cooked in a rich tomato-cream gravy with handpicked spices. Our most beloved classic.</div>
+        <div class="mc-footer"><div class="mc-price">₹380</div><div class="mc-tag">Bestseller</div></div>
+      </div>
+      <div class="menu-card">
+        <span class="mc-emoji">🍚</span>
+        <div class="mc-name">Dum Biryani</div>
+        <div class="mc-desc">Fragrant long-grain basmati, slow-cooked on dum with whole spices and caramelized onions.</div>
+        <div class="mc-footer"><div class="mc-price">₹420</div><div class="mc-tag">Chef's Pick</div></div>
+      </div>
+      <div class="menu-card">
+        <span class="mc-emoji">🫘</span>
+        <div class="mc-name">Dal Makhani</div>
+        <div class="mc-desc">Black lentils simmered overnight with butter and cream. The dish that made us famous.</div>
+        <div class="mc-footer"><div class="mc-price">₹280</div><div class="mc-tag">Signature</div></div>
+      </div>
+      <div class="menu-card">
+        <span class="mc-emoji">🍢</span>
+        <div class="mc-name">Seekh Kebab</div>
+        <div class="mc-desc">Minced lamb with fresh herbs, char-grilled on skewers in our clay tandoor.</div>
+        <div class="mc-footer"><div class="mc-price">₹360</div><div class="mc-tag">Tandoor</div></div>
+      </div>
+      <div class="menu-card">
+        <span class="mc-emoji">🥘</span>
+        <div class="mc-name">Paneer Lababdar</div>
+        <div class="mc-desc">Cottage cheese cubes in a velvety onion-tomato gravy, finished with kasuri methi.</div>
+        <div class="mc-footer"><div class="mc-price">₹320</div><div class="mc-tag">Vegetarian</div></div>
+      </div>
+      <div class="menu-card">
+        <span class="mc-emoji">🍞</span>
+        <div class="mc-name">Garlic Naan</div>
+        <div class="mc-desc">Freshly baked in tandoor, brushed with garlic butter and fresh coriander.</div>
+        <div class="mc-footer"><div class="mc-price">₹80</div><div class="mc-tag">Breads</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="exp-section">
+    <div class="fade-in" style="text-align:center;">
+      <p class="sec-tag" style="justify-content:center; color:rgba(212,160,23,0.8);">The Experience</p>
+      <h2 class="sec-title">More Than<br><em>Just a Meal.</em></h2>
+    </div>
+    <div class="exp-grid fade-in">
+      <div class="exp-card">
+        <span class="exp-icon">🎶</span>
+        <div class="exp-title">Live Ghazals</div>
+        <div class="exp-text">Every Friday and Saturday evening, soulful ghazal performances fill our dining room with warmth and melody.</div>
+      </div>
+      <div class="exp-card">
+        <span class="exp-icon">👨‍🍳</span>
+        <div class="exp-title">Open Kitchen</div>
+        <div class="exp-text">Watch our chefs work their magic at our open tandoor station. Every meal is a performance.</div>
+      </div>
+      <div class="exp-card">
+        <span class="exp-icon">🌿</span>
+        <div class="exp-title">Farm Fresh</div>
+        <div class="exp-text">We source vegetables and spices directly from farms in Himachal and Punjab every morning.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="test-section">
+    <div class="fade-in" style="text-align:center;">
+      <p class="sec-tag" style="justify-content:center;">Guest Reviews</p>
+      <h2 class="sec-title">What Our Guests<br><em>Say.</em></h2>
+    </div>
+    <div class="test-grid fade-in">
+      <div class="test-card">
+        <div class="test-quote">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="test-text">The Dal Makhani alone is worth the trip. I've eaten across India and this is the most authentic I've tasted outside my grandmother's kitchen.</p>
+        <div class="test-author"><div class="test-avatar">R</div><div><div class="test-name">Rahul Sharma</div><div class="test-role">Food Blogger · Delhi</div></div></div>
+      </div>
+      <div class="test-card">
+        <div class="test-quote">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="test-text">We celebrated our anniversary here. The ambiance, the food, the service — everything was just perfect. Spice Garden is our forever special-occasion restaurant.</p>
+        <div class="test-author"><div class="test-avatar">P</div><div><div class="test-name">Priya & Amit</div><div class="test-role">Regular Guests</div></div></div>
+      </div>
+      <div class="test-card">
+        <div class="test-quote">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="test-text">Brought my international colleagues here. They were blown away by the Biryani and Seekh Kebabs. They're asking to come back every week!</p>
+        <div class="test-author"><div class="test-avatar">V</div><div><div class="test-name">Vikram Nair</div><div class="test-role">Corporate Client</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="cta-bg"></div>
+    <div style="position:relative;z-index:2;" class="fade-in">
+      <p class="sec-tag">Join Us Tonight</p>
+      <h2 class="sec-title">Reserve Your<br>Table Today.</h2>
+      <p class="sec-text">Limited seats available daily. Book ahead to ensure your perfect evening at Spice Garden.</p>
+      <a href="#" class="btn-white" onclick="show('reservation')">Book a Table</a>
+      <a href="#" class="btn-white-outline" onclick="show('menu')">View Full Menu</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-top">
+      <div>
+        <a href="#" class="footer-logo" onclick="show('home')">SpiceGarden</a>
+        <p class="footer-desc">Authentic Indian cuisine crafted with love and tradition since 1998. Come hungry, leave happy.</p>
+      </div>
+      <div><div class="footer-head">Navigate</div><ul class="footer-links"><li><a href="#" onclick="show('home')">Home</a></li><li><a href="#" onclick="show('menu')">Menu</a></li><li><a href="#" onclick="show('reservation')">Reservations</a></li><li><a href="#" onclick="show('contact')">Contact</a></li></ul></div>
+      <div><div class="footer-head">Hours</div><ul class="footer-links"><li><a href="#">Lunch: 12pm–3:30pm</a></li><li><a href="#">Dinner: 7pm–11pm</a></li><li><a href="#">Sat–Sun: 12pm–11pm</a></li></ul></div>
+      <div><div class="footer-head">Find Us</div><ul class="footer-links"><li><a href="#">Connaught Place, Delhi</a></li><li><a href="#">+91 98765 43210</a></li><li><a href="#">hello@spicegarden.in</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><div class="footer-copy">© 2026 SPICE GARDEN · ALL RIGHTS RESERVED · MADE BY PIXELPATH</div></div>
+  </footer>
+</div>
+
+<!-- MENU PAGE -->
+<div id="menu" class="page">
+  <div class="page-hero">
+    <p class="sec-tag" style="justify-content:center;">Our Offerings</p>
+    <h1 class="sec-title" style="font-size:clamp(48px,5vw,76px);">The Full <em>Menu.</em></h1>
+  </div>
+  <div class="full-menu-wrap">
+    <div class="fm-section-title">🍢 Starters & Kebabs</div>
+    <div class="fm-grid">
+      <div class="fm-item"><div class="fm-left"><div class="fm-name"><span class="nveg-icon"><span class="nveg-dot"></span></span>Seekh Kebab</div><div class="fm-desc">Minced lamb · Herbs · Clay tandoor</div></div><div class="fm-price">₹360</div></div>
+      <div class="fm-item"><div class="fm-left"><div class="fm-name"><span class="veg-icon"><span class="veg-dot"></span></span>Paneer Tikka</div><div class="fm-desc">Marinated cottage cheese · Tandoor · Mint chutney</div></div><div class="fm-price">₹280</div></div>
+      <div class="fm-item"><div class="fm-left"><div class="fm-name"><span class="nveg-icon"><span class="nveg-dot"></span></span>Chicken Malai Tikka</div><div class="fm-desc">Cream marinated chicken · Melt-in-mouth texture</div></div><div class="fm-price">₹340</div></div>
+      <div class="fm-item"><div class="fm-left"><div class="fm-name"><span class="veg-icon"><span class="veg-dot"></span></span>Dahi Ke Kebab</div><div class="fm-desc">Hung curd patties · Cashew · Saffron</div></div><div class="fm-price">₹240</div></div>
+    </div>
+
+    <div class="fm-section-title">🍗 Main Course — Non Veg</div>
+    <div class="fm-grid">
+      <div class="fm-item"><div class="fm-left"><div class="fm-name"><span class="nveg-icon"><span class="nveg-dot"></span></span>Butter Chicken</div><div class="fm-desc">Tomato-cream gravy · Slow cooked · Bestseller</div></div><div class="fm-price">₹380</div></div>
+      <div class="fm-item"><div class="fm-left"><div class="fm-name"><span class="nveg-icon"><span class="nveg-dot"></span></span>Mutton Rogan Josh</div><div class="fm-desc">Kashmiri style · Slow braised · Aromatic</div></div><div class="fm-price">₹460</div></div>
+      <div class="fm-item"><div class="fm-left"><div class="fm-name"><span class="nveg-icon"><span class="nveg-dot"></span></span>Chicken Chettinad</div><div class="fm-desc">South Indian spiced · Coconut · Curry leaves</div></div><div class="fm-price">₹400</div></div>
+      <div class="fm-item"><div class="fm-left"><div class="fm-name"><span class="nveg-icon"><span class="nveg-dot"></span></span>Prawn Masala</div><div class="fm-desc">Tiger prawns · Coastal spices · Onion tomato</div></div><div class="fm-price">₹520</div></div>
+    </div>
+
+    <div class="fm-section-title">🥘 Main Course — Veg</div>
+    <div class="fm-grid">
+      <div class="fm-item"><div class="fm-left"><div class="fm-name"><span class="veg-icon"><span class="veg-dot"></span></span>Dal Makhani</div><div class="fm-desc">Overnight simmered black lentils · Butter · Cream</div></div><div class="fm-price">₹280</div></div>
+      <div class="fm-item"><div class="fm-left"><div class="fm-name"><span class="veg-icon"><span class="veg-dot"></span></span>Paneer Lababdar</div><div class="fm-desc">Cottage cheese · Velvety onion-tomato gravy</div></div><div class="fm-price">₹320</div></div>
+      <div class="fm-item"><div class="fm-left"><div class="fm-name"><span class="veg-icon"><span class="veg-dot"></span></span>Palak Paneer</div><div class="fm-desc">Fresh spinach puree · Spiced · Cottage cheese</div></div><div class="fm-price">₹300</div></div>
+      <div class="fm-item"><div class="fm-left"><div class="fm-name"><span class="veg-icon"><span class="veg-dot"></span></span>Shahi Kofta</div><div class="fm-desc">Vegetable dumplings · Rich cashew gravy · Royal</div></div><div class="fm-price">₹340</div></div>
+    </div>
+
+    <div class="fm-section-title">🍚 Rice & Biryani</div>
+    <div class="fm-grid">
+      <div class="fm-item"><div class="fm-left"><div class="fm-name"><span class="nveg-icon"><span class="nveg-dot"></span></span>Dum Chicken Biryani</div><div class="fm-desc">Basmati · Whole spices · Slow-cooked on dum</div></div><div class="fm-price">₹420</div></div>
+      <div class="fm-item"><div class="fm-left"><div class="fm-name"><span class="nveg-icon"><span class="nveg-dot"></span></span>Mutton Biryani</div><div class="fm-desc">Tender mutton · Saffron rice · Raita</div></div><div class="fm-price">₹520</div></div>
+      <div class="fm-item"><div class="fm-left"><div class="fm-name"><span class="veg-icon"><span class="veg-dot"></span></span>Veg Biryani</div><div class="fm-desc">Seasonal vegetables · Aromatic basmati</div></div><div class="fm-price">₹320</div></div>
+      <div class="fm-item"><div class="fm-left"><div class="fm-name"><span class="veg-icon"><span class="veg-dot"></span></span>Steamed Basmati</div><div class="fm-desc">Premium aged basmati · Perfectly cooked</div></div><div class="fm-price">₹120</div></div>
+    </div>
+
+    <div class="fm-section-title">🍞 Breads</div>
+    <div class="fm-grid">
+      <div class="fm-item"><div class="fm-left"><div class="fm-name"><span class="veg-icon"><span class="veg-dot"></span></span>Garlic Naan</div><div class="fm-desc">Tandoor baked · Garlic butter · Coriander</div></div><div class="fm-price">₹80</div></div>
+      <div class="fm-item"><div class="fm-left"><div class="fm-name"><span class="veg-icon"><span class="veg-dot"></span></span>Stuffed Paratha</div><div class="fm-desc">Aloo or paneer filling · Tawa cooked · Ghee</div></div><div class="fm-price">₹120</div></div>
+      <div class="fm-item"><div class="fm-left"><div class="fm-name"><span class="veg-icon"><span class="veg-dot"></span></span>Laccha Paratha</div><div class="fm-desc">Flaky layered bread · Stone ground atta</div></div><div class="fm-price">₹90</div></div>
+      <div class="fm-item"><div class="fm-left"><div class="fm-name"><span class="veg-icon"><span class="veg-dot"></span></span>Tandoori Roti</div><div class="fm-desc">Whole wheat · Clay oven baked · Light</div></div><div class="fm-price">₹50</div></div>
+    </div>
+
+    <div style="text-align:center;margin-top:40px;">
+      <a href="#" class="btn-primary" onclick="show('reservation')">Book a Table</a>
+    </div>
+  </div>
+  <footer><div class="footer-bottom" style="padding:32px 60px;border-top:1px solid rgba(212,160,23,0.15);"><div class="footer-copy">© 2026 SPICE GARDEN · MADE BY PIXELPATH</div></div></footer>
+</div>
+
+<!-- RESERVATION PAGE -->
+<div id="reservation" class="page">
+  <div class="res-container">
+    <div>
+      <p class="sec-tag">Book Your Table</p>
+      <h2 class="sec-title" style="margin-top:16px;">Reserve a<br><em>Perfect Evening.</em></h2>
+      <p class="sec-text" style="margin-top:20px;">Whether it's a family dinner, romantic date, or corporate lunch — we'll make it special. Tables fill fast, book ahead!</p>
+      <div style="margin-top:40px;">
+        <div class="res-detail"><span class="rd-icon">🕐</span><div><div class="rd-label">Hours</div><div class="rd-value">Lunch: 12pm–3:30pm<br>Dinner: 7pm–11pm</div></div></div>
+        <div class="res-detail"><span class="rd-icon">📍</span><div><div class="rd-label">Location</div><div class="rd-value">Connaught Place, New Delhi</div></div></div>
+        <div class="res-detail"><span class="rd-icon">📞</span><div><div class="rd-label">Phone</div><div class="rd-value">+91 98765 43210</div></div></div>
+      </div>
+    </div>
+    <div class="res-form">
+      <div id="resForm">
+        <div class="form-title">Make a Reservation</div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">First Name</label><input class="form-input" placeholder="Rahul" id="fn"></div>
+          <div class="form-group"><label class="form-label">Last Name</label><input class="form-input" placeholder="Sharma" id="ln"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Phone Number</label><input class="form-input" placeholder="+91 98765 43210" id="ph"></div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Date</label><input type="date" class="form-input" id="dt"></div>
+          <div class="form-group"><label class="form-label">Time</label><select class="form-select"><option>12:00 PM</option><option>1:00 PM</option><option>2:00 PM</option><option>7:00 PM</option><option selected>8:00 PM</option><option>9:00 PM</option></select></div>
+        </div>
+        <div class="form-group"><label class="form-label">Guests</label><select class="form-select"><option>1</option><option>2</option><option selected>4</option><option>6</option><option>8</option><option>10+</option></select></div>
+        <div class="form-group"><label class="form-label">Special Requests</label><textarea class="form-textarea" placeholder="Occasion, dietary needs, seating preference..."></textarea></div>
+        <button class="form-btn" onclick="submitRes()">Confirm Reservation</button>
+      </div>
+      <div class="form-success" id="resSuccess">
+        <span class="success-emoji">🎉</span>
+        <div class="success-title">Table Confirmed!</div>
+        <p class="success-text">Thank you! We'll send a confirmation shortly. We look forward to welcoming you to Spice Garden.</p>
+        <br><a href="#" class="btn-outline" style="margin-top:20px;" onclick="resetRes()">Book Another Table</a>
+      </div>
+    </div>
+  </div>
+  <footer><div class="footer-bottom" style="padding:32px 60px;border-top:1px solid rgba(212,160,23,0.15);"><div class="footer-copy">© 2026 SPICE GARDEN · MADE BY PIXELPATH</div></div></footer>
+</div>
+
+<!-- CONTACT PAGE -->
+<div id="contact" class="page">
+  <div class="contact-wrap">
+    <div>
+      <p class="sec-tag">Get In Touch</p>
+      <h2 class="sec-title" style="margin-top:16px;">We'd Love to<br><em>Hear from You.</em></h2>
+      <p class="sec-text" style="margin-top:20px;">Have a question, want to book a private event, or just want to say hello? We're here for you.</p>
+      <div style="margin-top:32px;">
+        <div class="res-detail"><span class="rd-icon">📍</span><div><div class="rd-label">Address</div><div class="rd-value">Block N, Connaught Place<br>New Delhi - 110001</div></div></div>
+        <div class="res-detail"><span class="rd-icon">📞</span><div><div class="rd-label">Phone</div><div class="rd-value">+91 98765 43210</div></div></div>
+        <div class="res-detail"><span class="rd-icon">✉️</span><div><div class="rd-label">Email</div><div class="rd-value">hello@spicegarden.in</div></div></div>
+      </div>
+      <div class="contact-map">
+        <div class="map-bg">MAP</div>
+        <div class="map-content"><span class="map-pin">📍</span><div class="map-title">Connaught Place</div><div class="map-sub">NEW DELHI · 110001</div></div>
+      </div>
+    </div>
+    <div class="contact-form-wrap">
+      <div class="form-title">Send a Message</div>
+      <div class="form-group"><label class="form-label">Your Name</label><input class="form-input" placeholder="Rahul Sharma"></div>
+      <div class="form-group"><label class="form-label">Phone / Email</label><input class="form-input" placeholder="+91 98765 43210"></div>
+      <div class="form-group"><label class="form-label">Subject</label><select class="form-select"><option>General Enquiry</option><option>Private Event</option><option>Feedback</option><option>Partnership</option></select></div>
+      <div class="form-group"><label class="form-label">Message</label><textarea class="form-textarea" style="min-height:140px;" placeholder="How can we help you?"></textarea></div>
+      <button class="form-btn" onclick="submitContact(this)">Send Message</button>
+    </div>
+  </div>
+  <footer><div class="footer-bottom" style="padding:32px 60px;border-top:1px solid rgba(212,160,23,0.15);"><div class="footer-copy">© 2026 SPICE GARDEN · MADE BY PIXELPATH</div></div></footer>
+</div>
+
+<script>
+// Cursor
+const cur=document.getElementById('cur'),ring=document.getElementById('ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx-5+'px';cur.style.top=my-5+'px';});
+(function anim(){rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=rx-16+'px';ring.style.top=ry-16+'px';requestAnimationFrame(anim);})();
+
+// Nav
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>50));
+
+// Pages
+function show(id){
+  document.querySelectorAll('.page').forEach(p=>{p.classList.remove('active');p.style.display='none';});
+  const pg=document.getElementById(id);
+  pg.style.display='block';pg.classList.add('active');
+  window.scrollTo(0,0);observeFade();
+}
+
+// Fade
+function observeFade(){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:0.1});
+  document.querySelectorAll('.fade-in').forEach(el=>io.observe(el));
+}
+observeFade();
+
+// Forms
+function submitRes(){
+  const fn=document.getElementById('fn').value,ph=document.getElementById('ph').value;
+  if(!fn||!ph){alert('Please enter your name and phone.');return;}
+  document.getElementById('resForm').style.display='none';
+  document.getElementById('resSuccess').classList.add('show');
+}
+function resetRes(){document.getElementById('resForm').style.display='block';document.getElementById('resSuccess').classList.remove('show');}
+function submitContact(btn){btn.textContent='Sent! ✓';btn.style.background='#2d6a2d';setTimeout(()=>{btn.textContent='Send Message';btn.style.background='';},3000);}
+</script>
+</body>
+</html>
